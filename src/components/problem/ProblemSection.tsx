@@ -296,51 +296,54 @@ export default function ProblemSection() {
             lg:pb-0
           "
         >
-          <ProblemCard
-            icon={
-              <Coins className="h-6 w-6 text-purple-700 sm:h-7 sm:w-7" />
-            }
-            image="/problem-cost.jpg"
-            statistic="KES 100K+"
-            statisticValue={100}
-            statisticPrefix="KES "
-            statisticSuffix="K+"
-            statisticLabel="Average private maternity journey"
-            title="Unexpected costs"
-            description="Delivery, antenatal care, emergencies and newborn expenses often arrive without adequate financial preparation."
-            footer="Costs can exceed KES 100,000"
-            footerColor="bg-purple-100 text-purple-700"
-          />
+           <ProblemCard
+             icon={
+               <Coins className="h-6 w-6 text-purple-700 sm:h-7 sm:w-7" />
+             }
+             image="/problem-cost.jpg"
+             alt="Illustration showing high maternity healthcare costs with coins and medical symbols"
+             statistic="KES 100K+"
+             statisticValue={100}
+             statisticPrefix="KES "
+             statisticSuffix="K+"
+             statisticLabel="Average private maternity journey"
+             title="Unexpected costs"
+             description="Delivery, antenatal care, emergencies and newborn expenses often arrive without adequate financial preparation."
+             footer="Costs can exceed KES 100,000"
+             footerColor="bg-purple-100 text-purple-700"
+           />
 
-          <ProblemCard
-            icon={
-              <Hospital className="h-6 w-6 text-pink-600 sm:h-7 sm:w-7" />
-            }
-            image="/problem-hospital.jpg"
-            statistic="26%"
-            statisticValue={26}
-            statisticSuffix="%"
-            statisticLabel="Healthcare costs paid out-of-pocket"
-            title="Difficult decisions"
-            description="Many families delay treatment or settle for lower-quality healthcare simply because finances become a barrier."
-            footer="Care should never be compromised"
-            footerColor="bg-pink-100 text-pink-600"
-          />
+           <ProblemCard
+             icon={
+               <Hospital className="h-6 w-6 text-pink-600 sm:h-7 sm:w-7" />
+             }
+             image="/problem-hospital.jpg"
+             alt="Illustration of a hospital building representing healthcare access challenges"
+             statistic="26%"
+             statisticValue={26}
+             statisticSuffix="%"
+             statisticLabel="Healthcare costs paid out-of-pocket"
+             title="Difficult decisions"
+             description="Many families delay treatment or settle for lower-quality healthcare simply because finances become a barrier."
+             footer="Care should never be compromised"
+             footerColor="bg-pink-100 text-pink-600"
+           />
 
-          <ProblemCard
-            icon={
-              <HeartHandshake className="h-6 w-6 text-purple-700 sm:h-7 sm:w-7" />
-            }
-            image="/problem-family.jpg"
-            statistic="75%"
-            statisticValue={75}
-            statisticSuffix="%"
-            statisticLabel="Families would prepare with a trusted platform"
-            title="Emotional & financial strain"
-            description="Loans, fundraising and financial uncertainty create unnecessary stress during one of life's most important journeys."
-            footer="Stress affects both mother and baby"
-            footerColor="bg-purple-100 text-purple-700"
-          />
+           <ProblemCard
+             icon={
+               <HeartHandshake className="h-6 w-6 text-purple-700 sm:h-7 sm:w-7" />
+             }
+             image="/problem-family.jpg"
+             alt="Illustration of a family holding hands representing emotional and financial support"
+             statistic="75%"
+             statisticValue={75}
+             statisticSuffix="%"
+             statisticLabel="Families would prepare with a trusted platform"
+             title="Emotional & financial strain"
+             description="Loans, fundraising and financial uncertainty create unnecessary stress during one of life's most important journeys."
+             footer="Stress affects both mother and baby"
+             footerColor="bg-purple-100 text-purple-700"
+           />
         </div>
 
         {/* ===================================================

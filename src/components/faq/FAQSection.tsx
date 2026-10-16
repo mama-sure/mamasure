@@ -114,11 +114,27 @@ export default function FAQSection() {
           </div>
         </div>
 
-        {/* ---------------- Waitlist ---------------- */}
-        <div className="mt-16 sm:mt-24 lg:mt-28">
-          <WaitlistForm />
-        </div>
+      {/* ---------------- Waitlist ---------------- */}
+      <div className="mt-16 sm:mt-24 lg:mt-28">
+        <WaitlistForm />
       </div>
-    </section>
+      
+      {/* FAQPage Schema JSON-LD */}
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": faqs.map((faq) => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.answer
+            }
+          }))
+        })}
+      </script>
+    </div>
+  </section>
   );
 }

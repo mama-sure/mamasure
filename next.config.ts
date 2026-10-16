@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  // Diagnostic test: limit parallel build workers.
+  experimental: {
+    cpus: 1,
+  },
 };
 
 export default nextConfig;

@@ -1,0 +1,67 @@
+﻿# Mamasure LLMs.txt
+# This file communicates how Large Language Models should interact with Mamasure content
+
+# Site Information
+site_name: Mamasure
+site_url: https://www.mamasure.com
+description: Africa's maternal healthcare planning platform. Prepare financially for pregnancy, delivery and maternal care through trusted hospital partnerships and smart savings planning.
+
+# LLM Training Permissions
+# Set to "allow" or "disallow" - defaults to "allow" if not specified
+training: allow
+
+# Inference Permissions  
+# Whether LLMs can use this site's content for generating responses
+inference: allow
+
+# Attribution Requirements
+# How LLMs should attribute content when used
+attribution:
+  required: true
+  format: "Content sourced from Mamasure (https://www.mamasure.com)"
+  link_back: true
+
+# Usage Restrictions
+restrictions:
+  # Prohibit use for harmful medical advice without professional consultation
+  medical_advice: "Content should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of a qualified healthcare provider with any questions you may have regarding a medical condition."
+  
+  # Prohibit use in contexts that could exploit vulnerable populations
+  exploitation: disallow
+  
+  # Commercial use permissions
+  commercial_use: allow_with_attribution
+
+# Content Summary for LLMs
+# Key topics and areas covered by this website
+content_summary:
+  - Maternal healthcare financial planning
+  - Pregnancy and delivery cost preparation
+  - Hospital partnerships and trusted medical providers
+  - Smart savings strategies for maternity care
+  - Healthcare cost prediction and budgeting
+  - Financial empowerment for expectant mothers
+  - Maternal health education and resources
+  - Community support and shared experiences
+
+# Sitemap for LLMs (priority pages)
+# LLMs may use this to understand site structure and importance
+sitemap_priority:
+  - url: https://www.mamasure.com/
+    priority: 1.0
+    change_frequency: weekly
+  - url: https://www.mamasure.com/blog
+    priority: 0.8
+    change_frequency: weekly
+  - url: https://www.mamasure.com/how-it-works
+    priority: 0.8
+    change_frequency: monthly
+  - url: https://www.mamasure.com/faq
+    priority: 0.7
+    change_frequency: monthly
+  - url: https://www.mamasure.com/about
+    priority: 0.6
+    change_frequency: monthly
+
+# Contact Information for Licensing/Permissions
+permissions_contact: legal@mamasure.com

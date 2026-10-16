@@ -1,5 +1,6 @@
 import { createClient } from 'next-sanity'
 import { apiVersion, dataset, projectId } from '../env'
+import { FaLastfmSquare } from 'react-icons/fa'
 
 if (!projectId || !dataset) {
   throw new Error(
@@ -11,6 +12,7 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion: apiVersion || '2024-01-01',
-  useCdn: true,
+  useCdn: false,
   perspective: 'published',
+  timeout: 30000,
 })

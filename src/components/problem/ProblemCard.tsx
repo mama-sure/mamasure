@@ -11,6 +11,7 @@ import { animate } from "animejs";
 interface ProblemCardProps {
   icon: ReactNode;
   image: string;
+  alt: string;
 
   statistic: string;
   statisticValue: number;
@@ -30,6 +31,7 @@ interface ProblemCardProps {
 export default function ProblemCard({
   icon,
   image,
+  alt,
   statistic,
   statisticValue,
   statisticPrefix = "",
@@ -308,22 +310,22 @@ export default function ProblemCard({
           IMAGE
       ==================================================== */}
 
-      <div className="relative h-[190px] overflow-hidden sm:h-[220px]">
+       <div className="relative h-[190px] overflow-hidden sm:h-[220px]">
 
-        <img
-          src={image}
-          alt=""
-          aria-hidden
-          className="
-            h-full
-            w-full
-            object-cover
-            transition-transform
-            duration-700
-            ease-out
-            group-hover:scale-[1.06]
-          "
-        />
+         <img
+           src={image}
+           alt={alt}
+           aria-hidden
+           className="
+             h-full
+             w-full
+             object-cover
+             transition-transform
+             duration-700
+             ease-out
+             group-hover:scale-[1.06]
+           "
+         />
 
         {/* Image gradient */}
         <div

@@ -26,6 +26,16 @@ export const authorType = defineType({
       },
     }),
     defineField({
+      name: 'linkedin',
+      title: 'LinkedIn',
+      type: 'url',
+    }),
+    defineField({
+      name: 'instagram',
+      title: 'Instagram',
+      type: 'url',
+    }),
+    defineField({
       name: 'bio',
       type: 'array',
       of: [

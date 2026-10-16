@@ -69,15 +69,16 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
               <Link href={`/blog/${post.slug?.current}`} className="flex flex-col flex-1">
                 {/* Image Container */}
                 <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-gray-100">
-                  {post.mainImage ? (
-                    <Image
-                      src={urlFor(post.mainImage).url()}
-                      alt={post.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  ) : (
+                   {post.mainImage ? (
+                     <Image
+                       src={urlFor(post.mainImage).url()}
+                       alt={post.title}
+                       fill
+                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                       className="object-cover transition-transform duration-500 group-hover:scale-105"
+                       loading="eager"
+                     />
+                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-purple-50 text-purple-300 font-semibold">
                       MamaSure
                     </div>

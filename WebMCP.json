@@ -1,0 +1,145 @@
+﻿{
+  \"name\": \"mamasure-website-mcp\",
+  \"version\": \"1.0.0\",
+  \"description\": \"Model Context Protocol capabilities for Mamasure maternal healthcare website\",
+  \"author\": \"Mamasure\",
+  \"website\": \"https://www.mamasure.com\",
+  \"protocol_version\": \"2024-11-05\",
+  \"capabilities\": {
+    \"resources\": {
+      \"list_changed\": true,
+      \"subscribe\": true
+    },
+    \"tools\": {
+      \"list_changed\": true
+    },
+    \"prompts\": {
+      \"list_changed\": true,
+      \"subscribe\": true
+    }
+  },
+  \"resources\": [
+    {
+      \"uri\": \"mamasure://site-info\",
+      \"name\": \"Mamasure Site Information\",
+      \"description\": \"General information about the Mamasure maternal healthcare planning platform\",
+      \"mimeType\": \"application/json\"
+    },
+    {
+      \"uri\": \"mamasure://healthcare-topics\",
+      \"name\": \"Maternal Healthcare Topics\",
+      \"description\": \"Information about maternal healthcare, pregnancy, delivery, and postnatal care\",
+      \"mimeType\": \"application/json\"
+    },
+    {
+      \"uri\": \"mamasure://financial-planning\",
+      \"name\": \"Maternity Financial Planning Resources\",
+      \"description\": \"Tools, guides, and information for financially preparing for motherhood\",
+      \"mimeType\": \"application/json\"
+    },
+    {
+      \"uri\": \"mamasure://blog-posts\",
+      \"name\": \"Mamasure Blog Posts\",
+      \"description\": \"Educational articles and insights about maternal health and financial planning\",
+      \"mimeType\": \"application/json\"
+    }
+  ],
+  \"tools\": [
+    {
+      \"name\": \"search_mamasure_content\",
+      \"description\": \"Search Mamasure website content for specific information about maternal healthcare, financial planning, or related topics\",
+      \"inputSchema\": {
+        \"type\": \"object\",
+        \"properties\": {
+          \"query\": {
+            \"type\": \"string\",
+            \"description\": \"Search query for maternal healthcare or financial planning content\"
+          },
+          \"category\": {
+            \"type\": \"string\",
+            \"enum\": [\"general\", \"financial\", \"medical\", \"blog\"],
+            \"description\": \"Category to limit search to\"
+          },
+          \"limit\": {
+            \"type\": \"integer\",
+            \"description\": \"Maximum number of results to return (default: 10)\",
+            \"default\": 10
+          }
+        },
+        \"required\": [\"query\"]
+      }
+    },
+    {
+      \"name\": \"get_maternity_cost_estimate\",
+      \"description\": \"Get estimated costs for maternity care based on location, hospital preferences, and coverage level\",
+      \"inputSchema\": {
+        \"type\": \"object\",
+        \"properties\": {
+          \"location\": {
+            \"type\": \"string\",
+            \"description\": \"Geographic location (city, region, or country)\"
+          },
+          \"hospital_type\": {
+            \"type\": \"string\",
+            \"enum\": [\"public\", \"private\", \"mission\", \"not_specified\"],
+            \"description\": \"Type of hospital facility preferred\"
+          },
+          \"coverage_level\": {
+            \"type\": \"string\",
+            \"enum\": [\"none\", \"basic\", \"comprehensive\", \"not_specified\"],
+            \"description\": \"Level of medical insurance coverage\"
+          },
+          \"include_newborn\": {
+            \"type\": \"boolean\",
+            \"description\": \"Whether to include newborn care costs in estimate\",
+            \"default\": true
+          }
+        },
+        \"required\": [\"location\"]
+      }
+    }
+  ],
+  \"prompts\": [
+    {
+      \"name\": \"maternal_health_advice\",
+      \"description\": \"Provide general maternal health information and guidance (with disclaimer that this is not medical advice)\",
+      \"arguments\": {
+        \"properties\": {
+          \"topic\": {
+            \"type\": \"string\",
+            \"description\": \"Specific maternal health topic to discuss (e.g., nutrition, exercise, prenatal care)\"
+          },
+          \"trimester\": {
+            \"type\": \"string\",
+            \"enum\": [\"first\", \"second\", \"third\", \"postpartum\", \"any\"],
+            \"description\": \"Pregnancy trimester or stage\"
+          }
+        },
+        \"required\": []
+      }
+    },
+    {
+      \"name\": \"financial_planning_guidance\",
+      \"description\": \"Offer guidance on financial planning for maternity and motherhood\",
+      \"arguments\": {
+        \"properties\": {
+          \"timeline\": {
+            \"type\": \"string\",
+            \"enum\": [\"pre_conception\", \"pregnancy\", \"postpartum\", \"any\"],
+            \"description\": \"When the user is planning for\"
+          },
+          \"focus_area\": {
+            \"type\": \"string\",
+            \"enum\": [\"savings\", \"insurance\", \"budgeting\", \"emergency_fund\", \"general\"],
+            \"description\": \"Specific area of financial planning to focus on\"
+          }
+        },
+        \"required\": []
+      }
+    }
+  ],
+  \"contact\": {
+    \"email\": \"legal@mamasure.com\",
+    \"website\": \"https://www.mamasure.com\"
+  }
+}

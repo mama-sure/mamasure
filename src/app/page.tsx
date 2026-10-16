@@ -7,11 +7,15 @@ import FeaturesSection from "@/components/features/FeaturesSection";
 //import TestimonialsSection from "@/components/testimnials/TestimonialsSection";
 import FAQSection from "@/components/faq/FAQSection";
 import Footer from "@/components/layout/Footer";
+import Breadcrumb from "@/components/ui/Breadcrumb";
 
 export default function Home() {
   return (
     <>
       <Navbar />
+      <Breadcrumb items={[
+        { label: "Home", href: "/" }
+      ]} />
       <Hero />
       <ProblemSection />
       <HowItWorks />

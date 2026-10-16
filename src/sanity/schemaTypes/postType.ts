@@ -28,14 +28,28 @@ export const postType = defineType({
       type: 'reference',
       to: { type: 'author' },
     }),
-    defineField({
-      name: 'mainImage',
-      title: 'Main image',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
-    }),
+      defineField({
+        name: 'mainImage',
+        title: 'Main image',
+        type: 'image',
+        options: {
+          hotspot: true,
+        },
+      }),
+      defineField({
+        name: 'seoTitle',
+        title: 'SEO Title',
+        type: 'string',
+        description: 'Override the default title for search engines (max 60 characters)',
+        validation: (Rule) => Rule.max(60),
+      }),
+      defineField({
+        name: 'seoDescription',
+        title: 'SEO Description',
+        type: 'text',
+        description: 'Override the default meta description for search engines (max 160 characters)',
+        validation: (Rule) => Rule.max(160),
+      }),
     defineField({
       name: 'categories',
       title: 'Categories',

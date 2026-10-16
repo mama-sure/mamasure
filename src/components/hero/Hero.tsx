@@ -606,36 +606,37 @@ function MobileHero() {
               data-hero-image
               className="relative h-full w-full opacity-0"
             >
-              <Image
-                src="/pregnant-woman.png"
-                alt="Smiling pregnant woman"
-                fill
-                sizes="(max-width: 560px) 64vw, 340px"
-                className="object-contain object-right-bottom"
-                priority
-              />
+                <Image
+                  src="/pregnant-woman.png"
+                  alt="Illustration of a confident pregnant woman representing maternal healthcare planning"
+                  fill
+                  sizes="(max-width: 560px) 64vw, 340px"
+                  className="object-contain object-right-bottom"
+                  priority
+                  loading="eager"
+                />
             </div>
           </div>
 
-          {/* Text */}
-          <div className="relative z-20">
-            <h1 className="text-[clamp(1.85rem,8.4vw,2.7rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-black">
-              <span className="block">
-                <SplitWords text="Plan for" />
-              </span>
+           {/* Text */}
+           <div className="relative z-20">
+             <h2 className="text-[clamp(1.85rem,8.4vw,2.7rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-black">
+               <span className="block">
+                 <SplitWords text="Plan for" />
+               </span>
 
-              <span className="block">
-                <SplitWords text="Motherhood" />
-              </span>
+               <span className="block">
+                 <SplitWords text="Motherhood" />
+               </span>
 
-              <span className="block text-[#D80A68]">
-                <SplitWords text="before the" />
-              </span>
+               <span className="block text-[#D80A68]">
+                 <SplitWords text="before the" />
+               </span>
 
-              <span className="block text-[#D80A68]">
-                <SplitWords text="journey begins." />
-              </span>
-            </h1>
+               <span className="block text-[#D80A68]">
+                 <SplitWords text="journey begins." />
+               </span>
+             </h2>
 
             <p
               data-hero
@@ -864,14 +865,15 @@ function DesktopHero() {
                 data-hero-image
                 className="relative h-full w-full opacity-0"
               >
-                <Image
-                  src="/pregnant-woman.png"
-                  alt="Smiling pregnant woman"
-                  fill
-                  sizes="52vw"
-                  className="object-contain object-right-bottom drop-shadow-[0_30px_40px_rgba(110,20,130,0.28)]"
-                  priority
-                />
+                  <Image
+                    src="/pregnant-woman.png"
+                    alt="Illustration of a confident pregnant woman representing maternal healthcare planning"
+                    fill
+                    sizes="52vw"
+                    className="object-contain object-right-bottom drop-shadow-[0_30px_40px_rgba(110,20,130,0.28)]"
+                    priority
+                    loading="eager"
+                  />
               </div>
             </div>
 

@@ -19,13 +19,14 @@ export default function Logo({ href = "/", onClick, className = "" }: LogoProps)
     >
       {/* Logo Icon */}
       <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full lg:h-11 lg:w-11">
-        <Image
-          src="/logo.png"
-          alt="MamaSure Logo"
-          fill
-          className="object-cover"
-          priority
-        />
+       <Image
+         src="/logo.png"
+         alt="MamaSure Logo"
+         fill
+         sizes="50px"
+         className="object-cover"
+         priority
+       />
       </div>
 
       {/* Brand */}
