@@ -10,45 +10,45 @@ const statusConfig: Record<
 > = {
   active: {
     label: "Active",
-    background: "#EAF7F2",
-    color: "#287A61",
+    background: "#ECFDF3",
+    color: "#16A36A",
   },
 
   completed: {
     label: "Completed",
-    background: "#EAF7F2",
-    color: "#287A61",
+    background: "#ECFDF3",
+    color: "#16A36A",
   },
 
   paused: {
     label: "Paused",
-    background: "#FFF8E7",
-    color: "#967019",
+    background: "#FEF3C7",
+    color: "#92400E",
   },
 
   cancelled: {
     label: "Cancelled",
-    background: "#FFF1F4",
-    color: "#A63A58",
+    background: "#FFF0F7",
+    color: "#E92B86",
   },
 
   pending: {
     label: "Pending",
-    background: "#FFF8E7",
-    color: "#967019",
+    background: "#FEF3C7",
+    color: "#92400E",
   },
 
   draft: {
     label: "Draft",
     background: "#F2F4F7",
-    color: "#667085",
+    color: "#64748B",
   },
 };
 
 const fallbackStatus = {
   label: "Active",
-  background: "#EAF7F2",
-  color: "#287A61",
+  background: "#ECFDF3",
+  color: "#16A36A",
 };
 
 export default function PlanStatusBadge({

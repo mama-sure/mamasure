@@ -7,6 +7,8 @@ import { client } from '@/sanity/lib/client'
 import { urlFor } from '@/sanity/lib/image'
 import type { Metadata } from 'next'
 
+export const dynamic = 'force-dynamic'
+
 const BASE_URL = 'https://www.mamasure.com'
 const REVALIDATE_SECONDS = 60
 const DEFAULT_DESCRIPTION = 'Read the latest insights from MamaSure.'
@@ -388,12 +390,12 @@ function TableOfContents({ headings }: { headings: Heading[] }) {
 /*  Static generation                                                         */
 /* -------------------------------------------------------------------------- */
 
-export async function generateStaticParams() {
-  const slugs = await client.fetch<{ slug: string }[]>(
-    `*[_type == "post" && defined(slug.current)]{ "slug": slug.current }`
-  )
-  return slugs.map(({ slug }) => ({ slug }))
-}
+// export async function generateStaticParams() {
+//   const slugs = await client.fetch<{ slug: string }[]>(
+//     `*[_type == "post" && defined(slug.current)]{ "slug": slug.current }`
+//   )
+//   return slugs.map(({ slug }) => ({ slug }))
+// }
 
 /* -------------------------------------------------------------------------- */
 /*  Metadata                                                                  */

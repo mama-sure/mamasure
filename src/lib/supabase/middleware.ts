@@ -1,53 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createServerClient } from "@supabase/ssr";
+
+// Simple middleware without Supabase - for development with mock auth
+// TODO: Replace with proper auth middleware when FastAPI backend is ready
 
 export async function middleware(request: NextRequest) {
-  const response = NextResponse.next({
-    request,
-  });
-
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            request.cookies.set(name, value);
-
-            response.cookies.set(name, value, options);
-          });
-        },
-      },
-    }
-  );
-
-  // Refresh the user's session
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
+  const response = NextResponse.next({ request });
   const pathname = request.nextUrl.pathname;
 
-  // Protected routes
-  if (pathname.startsWith("/dashboard") && !user) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
-  // Prevent logged-in users from visiting auth pages
-  if (
-    user &&
-    (pathname.startsWith("/login") ||
-      pathname.startsWith("/signup"))
-  ) {
-    return NextResponse.redirect(
-      new URL("/dashboard", request.url)
-    );
-  }
+  // For now, allow all routes - auth will be handled client-side
+  // TODO: Implement proper auth check when backend is ready
+  
+  // Protected routes - for now just pass through
+  // The actual auth check will happen on the client side
+  // if (pathname.startsWith("/dashboard")) {
+  //   // Check for auth token in cookies
+  //   const hasAuth = request.cookies.has("auth_token");
+  //   if (!hasAuth) {
+  //     return NextResponse.redirect(new URL("/login", request.url));
+  //   }
+  // }
 
   return response;
 }
@@ -57,5 +28,6 @@ export const config = {
     "/dashboard/:path*",
     "/login",
     "/signup",
+    "/onboarding/:path*",
   ],
 };

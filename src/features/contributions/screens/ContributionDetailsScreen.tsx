@@ -18,12 +18,17 @@ import ContributionStatusBadge from "../components/ContributionStatusBadge";
 import { getContribution } from "../services/contributions.api";
 import type { Contribution } from "../types/contributions.types";
 
-const PURPLE = "#6C4AB6";
-const MINT = "#4CAF93";
-const NAVY = "#23263A";
-const GRAY = "#667085";
-const BORDER = "#EAECF0";
+const PRIMARY = "#7B19E6";
+const SUCCESS = "#16A36A";
+const ACCENT = "#E92B86";
+const NAVY = "#101B4D";
+const MUTED = "#64748B";
+const BORDER = "#E5E7EB";
 const WARM_WHITE = "#FCFCFD";
+const SOFT_PURPLE = "#F6EEFF";
+const SOFT_GREEN = "#ECFDF3";
+const SOFT_PINK = "#FFF0F7";
+const ACCENT_HOVER = "#A63A58";
 
 function formatKES(value: string | number) {
   const number = Number(value);
@@ -154,7 +159,7 @@ export default function ContributionDetailsScreen({
               )
             }
             className="mb-6 flex items-center gap-2 text-sm font-semibold"
-            style={{ color: PURPLE }}
+            style={{ color: PRIMARY }}
           >
             <ArrowLeft size={18} />
             Back to contributions
@@ -167,8 +172,8 @@ export default function ContributionDetailsScreen({
             <div
               className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl"
               style={{
-                backgroundColor: "#FFF6F8",
-                color: "#9B2948",
+                backgroundColor: SOFT_PINK,
+                color: ACCENT,
               }}
             >
               <XCircle size={25} />
@@ -183,7 +188,7 @@ export default function ContributionDetailsScreen({
 
             <p
               className="mt-2 text-sm"
-              style={{ color: GRAY }}
+              style={{ color: MUTED }}
             >
               {error ||
                 "The requested contribution could not be found."}
@@ -194,7 +199,7 @@ export default function ContributionDetailsScreen({
               onClick={loadContribution}
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white"
               style={{
-                backgroundColor: PURPLE,
+                backgroundColor: PRIMARY,
               }}
             >
               <RefreshCw size={17} />
@@ -223,7 +228,7 @@ export default function ContributionDetailsScreen({
               )
             }
             className="flex items-center gap-2 text-sm font-semibold"
-            style={{ color: PURPLE }}
+            style={{ color: PRIMARY }}
           >
             <ArrowLeft size={18} />
             Back to contributions
@@ -238,7 +243,7 @@ export default function ContributionDetailsScreen({
           >
             <RefreshCw
               size={17}
-              style={{ color: GRAY }}
+              style={{ color: MUTED }}
             />
           </button>
         </div>
@@ -247,9 +252,9 @@ export default function ContributionDetailsScreen({
           <div
             className="mb-5 rounded-xl border px-4 py-3 text-sm"
             style={{
-              borderColor: "#F2C4D2",
-              backgroundColor: "#FFF6F8",
-              color: "#9B2948",
+              borderColor: ACCENT,
+              backgroundColor: SOFT_PINK,
+              color: ACCENT,
             }}
           >
             {error}
@@ -264,7 +269,7 @@ export default function ContributionDetailsScreen({
             className="p-6 sm:p-8"
             style={{
               background:
-                "linear-gradient(135deg, #6C4AB6 0%, #5A32A3 100%)",
+                "linear-gradient(135deg, #7B19E6 0%, #5A32A3 100%)",
             }}
           >
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
@@ -382,7 +387,7 @@ export default function ContributionDetailsScreen({
               }
               className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white transition hover:opacity-90"
               style={{
-                backgroundColor: PURPLE,
+                backgroundColor: PRIMARY,
               }}
             >
               View associated plan
@@ -413,8 +418,8 @@ function DetailItem({
       <div
         className="flex h-10 w-10 items-center justify-center rounded-xl"
         style={{
-          backgroundColor: "#F1EEF9",
-          color: PURPLE,
+          backgroundColor: SOFT_PURPLE,
+          color: PRIMARY,
         }}
       >
         {icon}
@@ -422,7 +427,7 @@ function DetailItem({
 
       <p
         className="mt-4 text-xs font-medium"
-        style={{ color: GRAY }}
+        style={{ color: MUTED }}
       >
         {label}
       </p>
@@ -456,11 +461,11 @@ function TimelineItem({
         className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
         style={{
           backgroundColor: completed
-            ? "#EAF7F2"
+            ? SOFT_GREEN
             : "#F2F4F7",
           color: completed
-            ? MINT
-            : GRAY,
+            ? SUCCESS
+            : MUTED,
         }}
       >
         <CheckCircle2 size={16} />
@@ -476,7 +481,7 @@ function TimelineItem({
 
         <p
           className="mt-1 text-xs"
-          style={{ color: GRAY }}
+          style={{ color: MUTED }}
         >
           {value}
         </p>

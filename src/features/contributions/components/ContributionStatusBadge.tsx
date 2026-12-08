@@ -9,45 +9,45 @@ interface StatusConfig {
 const statusConfig: Record<string, StatusConfig> = {
   pending: {
     label: "Pending",
-    background: "#FFF8E7",
-    color: "#967019",
+    background: "#FEF3C7",
+    color: "#92400E",
   },
 
   successful: {
     label: "Successful",
-    background: "#EAF7F2",
-    color: "#287A61",
+    background: "#ECFDF3",
+    color: "#16A36A",
   },
 
   completed: {
     label: "Completed",
-    background: "#EAF7F2",
-    color: "#287A61",
+    background: "#ECFDF3",
+    color: "#16A36A",
   },
 
   failed: {
     label: "Failed",
-    background: "#FFF1F4",
-    color: "#A63A58",
+    background: "#FFF0F7",
+    color: "#E92B86",
   },
 
   cancelled: {
     label: "Cancelled",
-    background: "#FFF1F4",
-    color: "#A63A58",
+    background: "#FFF0F7",
+    color: "#E92B86",
   },
 
   processing: {
     label: "Processing",
-    background: "#F1EEF9",
-    color: "#6C4AB6",
+    background: "#F6EEFF",
+    color: "#7B19E6",
   },
 };
 
 const fallbackStatus: StatusConfig = {
   label: "Pending",
-  background: "#FFF8E7",
-  color: "#967019",
+  background: "#FEF3C7",
+  color: "#92400E",
 };
 
 function formatStatus(status: string) {

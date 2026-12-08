@@ -3,6 +3,7 @@
 import {
   ArrowLeft,
   CalendarDays,
+  CheckCircle2,
   CircleDollarSign,
   RefreshCw,
   Target,
@@ -21,11 +22,14 @@ import type {
   PlanProgress as PlanProgressType,
 } from "../types/plans.types";
 
-const PURPLE = "#6C4AB6";
-const NAVY = "#23263A";
-const GRAY = "#667085";
-const BORDER = "#EAECF0";
+const PRIMARY = "#7B19E6";
+const NAVY = "#101B4D";
+const MUTED = "#64748B";
+const BORDER = "#E5E7EB";
 const WARM_WHITE = "#FCFCFD";
+const SOFT_PURPLE = "#F6EEFF";
+const SOFT_PINK = "#FFF0F7";
+const ACCENT = "#E92B86";
 
 function formatKES(value: string | number) {
   const number = Number(value);
@@ -131,7 +135,7 @@ export default function PlanDetailsScreen({
               router.push("/dashboard/plans")
             }
             className="mb-6 flex items-center gap-2 text-sm font-semibold"
-            style={{ color: PURPLE }}
+            style={{ color: PRIMARY }}
           >
             <ArrowLeft size={18} />
             Back to plans
@@ -144,8 +148,8 @@ export default function PlanDetailsScreen({
             <div
               className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl"
               style={{
-                backgroundColor: "#FFF6F8",
-                color: "#9B2948",
+                backgroundColor: SOFT_PINK,
+                color: ACCENT,
               }}
             >
               <Target size={24} />
@@ -160,7 +164,7 @@ export default function PlanDetailsScreen({
 
             <p
               className="mt-2 text-sm"
-              style={{ color: GRAY }}
+              style={{ color: MUTED }}
             >
               {error ||
                 "The requested plan could not be found."}
@@ -170,7 +174,7 @@ export default function PlanDetailsScreen({
               type="button"
               onClick={loadPlan}
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white"
-              style={{ backgroundColor: PURPLE }}
+              style={{ backgroundColor: PRIMARY }}
             >
               <RefreshCw size={17} />
               Try again
@@ -194,7 +198,7 @@ export default function PlanDetailsScreen({
               router.push("/dashboard/plans")
             }
             className="flex items-center gap-2 text-sm font-semibold"
-            style={{ color: PURPLE }}
+            style={{ color: PRIMARY }}
           >
             <ArrowLeft size={18} />
             Back to plans
@@ -209,7 +213,7 @@ export default function PlanDetailsScreen({
           >
             <RefreshCw
               size={17}
-              style={{ color: GRAY }}
+              style={{ color: MUTED }}
             />
           </button>
         </div>
@@ -222,7 +226,7 @@ export default function PlanDetailsScreen({
             className="p-5 sm:p-7"
             style={{
               background:
-                "linear-gradient(135deg, #6C4AB6 0%, #5A32A3 100%)",
+                "linear-gradient(135deg, #7B19E6 0%, #5A32A3 100%)",
             }}
           >
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
@@ -284,7 +288,7 @@ export default function PlanDetailsScreen({
                 )
               }
               className="flex min-h-12 w-full items-center justify-center rounded-xl px-5 text-sm font-semibold text-white transition hover:opacity-95 sm:w-auto"
-              style={{ backgroundColor: PURPLE }}
+              style={{ backgroundColor: PRIMARY }}
             >
               Make contribution
             </button>
@@ -301,7 +305,7 @@ export default function PlanDetailsScreen({
 
           <p
             className="mt-1 text-sm"
-            style={{ color: GRAY }}
+            style={{ color: MUTED }}
           >
             See how close you are to reaching your
             savings target.
@@ -333,8 +337,8 @@ function DetailItem({
       <div
         className="flex h-10 w-10 items-center justify-center rounded-xl"
         style={{
-          backgroundColor: "#F1EEF9",
-          color: PURPLE,
+          backgroundColor: SOFT_PURPLE,
+          color: PRIMARY,
         }}
       >
         {icon}
@@ -342,7 +346,7 @@ function DetailItem({
 
       <p
         className="mt-4 text-xs font-medium"
-        style={{ color: GRAY }}
+        style={{ color: MUTED }}
       >
         {label}
       </p>
@@ -356,7 +360,7 @@ function DetailItem({
 
       <p
         className="mt-1 text-xs"
-        style={{ color: GRAY }}
+        style={{ color: MUTED }}
       >
         {description}
       </p>

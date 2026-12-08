@@ -7,12 +7,14 @@ import {
   
   import type { PlanProgress as PlanProgressType } from "../types/plans.types";
   
-  const PURPLE = "#6C4AB6";
-  const MINT = "#4CAF93";
-  const ROSE = "#F6A5C0";
-  const NAVY = "#23263A";
-  const GRAY = "#667085";
-  const BORDER = "#EAECF0";
+  const PRIMARY = "#7B19E6";
+  const SUCCESS = "#16A36A";
+  const ACCENT = "#E92B86";
+  const NAVY = "#101B4D";
+  const MUTED = "#64748B";
+  const BORDER = "#E5E7EB";
+  const SOFT_PURPLE = "#F6EEFF";
+  const SOFT_GREEN = "#ECFDF3";
   
   function formatKES(value: string | number) {
     const number = Number(value);
@@ -65,7 +67,7 @@ import {
             <div>
               <p
                 className="text-sm font-medium"
-                style={{ color: GRAY }}
+                style={{ color: MUTED }}
               >
                 Current progress
               </p>
@@ -79,7 +81,7 @@ import {
   
               <p
                 className="mt-1 text-sm"
-                style={{ color: GRAY }}
+                style={{ color: MUTED }}
               >
                 of {formatKES(progress.target_amount)}
               </p>
@@ -88,14 +90,14 @@ import {
             <div className="text-left sm:text-right">
               <p
                 className="text-3xl font-bold"
-                style={{ color: PURPLE }}
+                style={{ color: PRIMARY }}
               >
                 {percentage.toFixed(0)}%
               </p>
   
               <p
                 className="text-xs"
-                style={{ color: GRAY }}
+                style={{ color: MUTED }}
               >
                 of your target
               </p>
@@ -110,19 +112,19 @@ import {
               className="h-full rounded-full transition-all duration-500"
               style={{
                 width: `${percentage}%`,
-                backgroundColor: PURPLE,
+                backgroundColor: PRIMARY,
               }}
             />
           </div>
   
           <div className="mt-3 flex items-center justify-between text-xs">
-            <span style={{ color: GRAY }}>
+            <span style={{ color: MUTED }}>
               {formatKES(progress.current_balance)} saved
             </span>
   
             <span
               className="font-semibold"
-              style={{ color: PURPLE }}
+              style={{ color: PRIMARY }}
             >
               {formatKES(progress.remaining_amount)} remaining
             </span>
@@ -134,14 +136,14 @@ import {
             icon={<Target size={19} />}
             label="Target"
             value={formatKES(progress.target_amount)}
-            accent={PURPLE}
+            accent={PRIMARY}
           />
   
           <ProgressStat
             icon={<CircleDollarSign size={19} />}
             label="Contribution"
             value={formatKES(progress.contribution_amount)}
-            accent={MINT}
+            accent={SUCCESS}
           />
   
           <ProgressStat
@@ -152,14 +154,14 @@ import {
                 ? String(progress.total_contributions)
                 : "—"
             }
-            accent={ROSE}
+            accent={ACCENT}
           />
   
           <ProgressStat
             icon={<CalendarDays size={19} />}
             label="Target date"
             value={formatDate(progress.target_date)}
-            accent={PURPLE}
+            accent={PRIMARY}
           />
         </div>
       </div>
@@ -194,7 +196,7 @@ import {
   
         <p
           className="mt-4 text-xs font-medium"
-          style={{ color: GRAY }}
+          style={{ color: MUTED }}
         >
           {label}
         </p>

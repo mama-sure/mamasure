@@ -7,12 +7,15 @@ import {
   
   import type { Contribution } from "../types/contributions.types";
   
-  const PURPLE = "#6C4AB6";
-  const MINT = "#4CAF93";
-  const ROSE = "#F6A5C0";
-  const NAVY = "#23263A";
-  const GRAY = "#667085";
-  const BORDER = "#EAECF0";
+  const PRIMARY = "#7B19E6";
+  const SUCCESS = "#16A36A";
+  const ACCENT = "#E92B86";
+  const NAVY = "#101B4D";
+  const MUTED = "#64748B";
+  const BORDER = "#E5E7EB";
+  const SOFT_PURPLE = "#F6EEFF";
+  const SOFT_GREEN = "#ECFDF3";
+  const SOFT_PINK = "#FFF0F7";
   
   function formatKES(value: number) {
     return new Intl.NumberFormat("en-KE", {
@@ -71,21 +74,21 @@ import {
           icon={<CircleDollarSign size={19} />}
           label="Total contributed"
           value={formatKES(total)}
-          accent={PURPLE}
+          accent={PRIMARY}
         />
   
         <SummaryCard
           icon={<CheckCircle2 size={19} />}
           label="Successful"
           value={String(successful)}
-          accent={MINT}
+          accent={SUCCESS}
         />
   
         <SummaryCard
           icon={<Clock3 size={19} />}
           label="Pending"
           value={String(pending)}
-          accent={ROSE}
+          accent={ACCENT}
         />
   
         <SummaryCard
@@ -126,7 +129,7 @@ import {
   
         <p
           className="mt-4 text-xs font-medium"
-          style={{ color: GRAY }}
+          style={{ color: MUTED }}
         >
           {label}
         </p>

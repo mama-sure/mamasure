@@ -8,11 +8,12 @@ import PlanCard from "../components/PlanCard";
 import { getMyPlans } from "../services/plans.api";
 import type { Plan } from "../types/plans.types";
 
-const PURPLE = "#6C4AB6";
+const PRIMARY = "#7B19E6";
 const NAVY = "#23263A";
-const GRAY = "#667085";
-const BORDER = "#EAECF0";
+const GRAY = "#64748B";
+const BORDER = "#E5E7EB";
 const WARM_WHITE = "#FCFCFD";
+const SOFT_PURPLE = "#F6EEFF";
 
 export default function PlansScreen() {
   const router = useRouter();
@@ -58,8 +59,8 @@ export default function PlansScreen() {
               <div
                 className="flex h-11 w-11 items-center justify-center rounded-xl"
                 style={{
-                  backgroundColor: "#F1EEF9",
-                  color: PURPLE,
+                  backgroundColor: SOFT_PURPLE,
+                  color: PRIMARY,
                 }}
               >
                 <Target size={21} />
@@ -68,7 +69,7 @@ export default function PlansScreen() {
               <div>
                 <p
                   className="text-xs font-bold uppercase tracking-wider"
-                  style={{ color: PURPLE }}
+                  style={{ color: PRIMARY }}
                 >
                   MamaSure
                 </p>
@@ -115,7 +116,7 @@ export default function PlansScreen() {
                 router.push("/dashboard/planning")
               }
               className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ backgroundColor: PURPLE }}
+              style={{ backgroundColor: PRIMARY }}
             >
               <Plus size={17} />
               New plan
@@ -127,13 +128,13 @@ export default function PlansScreen() {
           <section
             className="mb-6 rounded-2xl border px-4 py-4"
             style={{
-              borderColor: "#F2C4D2",
-              backgroundColor: "#FFF6F8",
+              borderColor: "#E92B86",
+              backgroundColor: "#FFF0F7",
             }}
           >
             <p
               className="text-sm font-medium"
-              style={{ color: "#9B2948" }}
+              style={{ color: "#E92B86" }}
             >
               {error}
             </p>
@@ -142,7 +143,7 @@ export default function PlansScreen() {
               type="button"
               onClick={loadPlans}
               className="mt-2 text-sm font-semibold underline"
-              style={{ color: "#9B2948" }}
+              style={{ color: PRIMARY }}
             >
               Try again
             </button>
@@ -236,8 +237,8 @@ function EmptyPlans({
       <div
         className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl"
         style={{
-          backgroundColor: "#F1EEF9",
-          color: PURPLE,
+          backgroundColor: SOFT_PURPLE,
+          color: PRIMARY,
         }}
       >
         <Target size={28} />
@@ -263,7 +264,7 @@ function EmptyPlans({
         type="button"
         onClick={onCreate}
         className="mx-auto mt-6 flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition hover:opacity-90"
-        style={{ backgroundColor: PURPLE }}
+        style={{ backgroundColor: PRIMARY }}
       >
         Create my plan
         <ArrowRight size={17} />

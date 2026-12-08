@@ -11,10 +11,12 @@ import { useRouter } from "next/navigation";
 import type { Plan } from "../types/plans.types";
 import PlanStatusBadge from "./PlanStatusBadge";
 
-const PURPLE = "#6C4AB6";
-const NAVY = "#23263A";
-const GRAY = "#667085";
-const BORDER = "#EAECF0";
+const PRIMARY = "#7B19E6";
+const NAVY = "#101B4D";
+const MUTED = "#64748B";
+const BORDER = "#E5E7EB";
+const SOFT_PURPLE = "#F6EEFF";
+const SOFT_GREEN = "#ECFDF3";
 
 function formatKES(value: string | number) {
   const number = Number(value);
@@ -69,8 +71,8 @@ export default function PlanCard({
         <div
           className="flex h-12 w-12 items-center justify-center rounded-2xl"
           style={{
-            backgroundColor: "#F1EEF9",
-            color: PURPLE,
+            backgroundColor: SOFT_PURPLE,
+            color: PRIMARY,
           }}
         >
           <Target size={22} />
@@ -82,7 +84,7 @@ export default function PlanCard({
       <div className="mt-5">
         <p
           className="text-xs font-medium"
-          style={{ color: GRAY }}
+          style={{ color: MUTED }}
         >
           Savings target
         </p>
@@ -98,17 +100,17 @@ export default function PlanCard({
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <div
           className="rounded-2xl p-4"
-          style={{ backgroundColor: "#FAF9FE" }}
+          style={{ backgroundColor: SOFT_PURPLE }}
         >
           <div className="flex items-center gap-2">
             <CircleDollarSign
               size={17}
-              style={{ color: PURPLE }}
+              style={{ color: PRIMARY }}
             />
 
             <span
               className="text-xs font-medium"
-              style={{ color: GRAY }}
+              style={{ color: MUTED }}
             >
               Contribution
             </span>
@@ -123,7 +125,7 @@ export default function PlanCard({
 
           <p
             className="mt-1 text-xs"
-            style={{ color: GRAY }}
+            style={{ color: MUTED }}
           >
             {formatFrequency(
               plan.contribution_frequency,
@@ -133,17 +135,17 @@ export default function PlanCard({
 
         <div
           className="rounded-2xl p-4"
-          style={{ backgroundColor: "#F8FBFA" }}
+          style={{ backgroundColor: SOFT_GREEN }}
         >
           <div className="flex items-center gap-2">
             <CalendarDays
               size={17}
-              style={{ color: "#4CAF93" }}
+              style={{ color: "#16A36A" }}
             />
 
             <span
               className="text-xs font-medium"
-              style={{ color: GRAY }}
+              style={{ color: MUTED }}
             >
               Target date
             </span>
@@ -167,7 +169,7 @@ export default function PlanCard({
         }
         className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold transition hover:opacity-90"
         style={{
-          backgroundColor: PURPLE,
+          backgroundColor: PRIMARY,
           color: "white",
         }}
       >

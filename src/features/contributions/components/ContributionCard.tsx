@@ -10,11 +10,14 @@ import { useRouter } from "next/navigation";
 import type { Contribution } from "../types/contributions.types";
 import ContributionStatusBadge from "./ContributionStatusBadge";
 
-const PURPLE = "#6C4AB6";
-const MINT = "#4CAF93";
-const NAVY = "#23263A";
-const GRAY = "#667085";
-const BORDER = "#EAECF0";
+const PRIMARY = "#7B19E6";
+const NAVY = "#101B4D";
+const MUTED = "#64748B";
+const BORDER = "#E5E7EB";
+const WARM_WHITE = "#FCFCFD";
+const SOFT_PURPLE = "#F6EEFF";
+const SOFT_GREEN = "#ECFDF3";
+const SUCCESS = "#16A36A";
 
 function formatKES(value: string | number) {
   const number = Number(value);
@@ -60,8 +63,8 @@ export default function ContributionCard({
         <div
           className="flex h-12 w-12 items-center justify-center rounded-2xl"
           style={{
-            backgroundColor: "#F1EEF9",
-            color: PURPLE,
+            backgroundColor: SOFT_PURPLE,
+            color: PRIMARY,
           }}
         >
           <CircleDollarSign size={22} />
@@ -75,7 +78,7 @@ export default function ContributionCard({
       <div className="mt-5">
         <p
           className="text-xs font-medium"
-          style={{ color: GRAY }}
+          style={{ color: MUTED }}
         >
           Contribution amount
         </p>
@@ -91,18 +94,18 @@ export default function ContributionCard({
       <div className="mt-6 space-y-3">
         <div
           className="flex items-center justify-between rounded-2xl p-4"
-          style={{ backgroundColor: "#FAF9FE" }}
+          style={{ backgroundColor: SOFT_PURPLE }}
         >
           <div className="flex items-center gap-3">
             <CalendarDays
               size={18}
-              style={{ color: PURPLE }}
+              style={{ color: PRIMARY }}
             />
 
             <div>
               <p
                 className="text-xs font-medium"
-                style={{ color: GRAY }}
+                style={{ color: MUTED }}
               >
                 Contribution date
               </p>
@@ -121,18 +124,18 @@ export default function ContributionCard({
 
         <div
           className="flex items-center justify-between rounded-2xl p-4"
-          style={{ backgroundColor: "#F8FBFA" }}
+          style={{ backgroundColor: SOFT_GREEN }}
         >
           <div className="flex items-center gap-3">
             <CircleDollarSign
               size={18}
-              style={{ color: MINT }}
+              style={{ color: SUCCESS }}
             />
 
             <div>
               <p
                 className="text-xs font-medium"
-                style={{ color: GRAY }}
+                style={{ color: MUTED }}
               >
                 Payment provider
               </p>
@@ -158,7 +161,7 @@ export default function ContributionCard({
         }
         className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white transition hover:opacity-90"
         style={{
-          backgroundColor: PURPLE,
+          backgroundColor: PRIMARY,
         }}
       >
         View contribution

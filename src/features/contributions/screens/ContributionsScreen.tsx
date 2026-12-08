@@ -13,11 +13,14 @@ import ContributionSummary from "../components/ContributionSummary";
 import { getMyContributions } from "../services/contributions.api";
 import type { Contribution } from "../types/contributions.types";
 
-const PURPLE = "#6C4AB6";
-const NAVY = "#23263A";
-const GRAY = "#667085";
-const BORDER = "#EAECF0";
+const PRIMARY = "#7B19E6";
+const NAVY = "#101B4D";
+const MUTED = "#64748B";
+const BORDER = "#E5E7EB";
 const WARM_WHITE = "#FCFCFD";
+const SOFT_PURPLE = "#F6EEFF";
+const SOFT_PINK = "#FFF0F7";
+const ACCENT = "#E92B86";
 
 export default function ContributionsScreen() {
   const router = useRouter();
@@ -68,17 +71,16 @@ export default function ContributionsScreen() {
               <div
                 className="flex h-11 w-11 items-center justify-center rounded-xl"
                 style={{
-                  backgroundColor: "#F1EEF9",
-                  color: PURPLE,
+                  backgroundColor: SOFT_PURPLE,
+                  color: PRIMARY,
                 }}
               >
                 <WalletCards size={21} />
               </div>
-
               <div>
                 <p
                   className="text-xs font-bold uppercase tracking-wider"
-                  style={{ color: PURPLE }}
+                  style={{ color: PRIMARY }}
                 >
                   MamaSure
                 </p>
@@ -94,7 +96,7 @@ export default function ContributionsScreen() {
 
             <p
               className="mt-3 max-w-2xl text-sm leading-6 sm:text-base"
-              style={{ color: GRAY }}
+              style={{ color: MUTED }}
             >
               Track every contribution you make toward
               your MamaSure savings plans.
@@ -115,18 +117,18 @@ export default function ContributionsScreen() {
                 className={
                   loading ? "animate-spin" : ""
                 }
-                style={{ color: GRAY }}
+                style={{ color: MUTED }}
               />
             </button>
 
             <button
               type="button"
               onClick={() =>
-                router.push("/dashboard/plans")
+                router.push("/dashboard/contributions/new")
               }
               className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-white transition hover:opacity-90"
               style={{
-                backgroundColor: PURPLE,
+                backgroundColor: PRIMARY,
               }}
             >
               <Plus size={17} />
@@ -139,13 +141,13 @@ export default function ContributionsScreen() {
           <section
             className="mb-6 rounded-2xl border px-4 py-4"
             style={{
-              borderColor: "#F2C4D2",
-              backgroundColor: "#FFF6F8",
+              borderColor: ACCENT,
+              backgroundColor: SOFT_PINK,
             }}
           >
             <p
               className="text-sm font-medium"
-              style={{ color: "#9B2948" }}
+              style={{ color: ACCENT }}
             >
               {error}
             </p>
@@ -154,7 +156,7 @@ export default function ContributionsScreen() {
               type="button"
               onClick={loadContributions}
               className="mt-2 text-sm font-semibold underline"
-              style={{ color: "#9B2948" }}
+              style={{ color: PRIMARY }}
             >
               Try again
             </button>
@@ -173,7 +175,7 @@ export default function ContributionsScreen() {
           ) : contributions.length === 0 ? (
             <EmptyContributions
               onCreate={() =>
-                router.push("/dashboard/plans")
+                router.push("/dashboard/contributions/new")
               }
             />
           ) : (
@@ -188,7 +190,7 @@ export default function ContributionsScreen() {
 
                 <p
                   className="mt-1 text-sm"
-                  style={{ color: GRAY }}
+                  style={{ color: MUTED }}
                 >
                   {contributions.length}{" "}
                   {contributions.length === 1
@@ -251,14 +253,14 @@ function EmptyContributions({
 }) {
   return (
     <section
-      className="rounded-3xl border bg-white px-5 py-14 text-center shadow-sm sm:px-8"
+      className="rounded-3xl border bg-white p-5 py-14 text-center shadow-sm sm:px-8"
       style={{ borderColor: BORDER }}
     >
       <div
         className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl"
         style={{
-          backgroundColor: "#F1EEF9",
-          color: PURPLE,
+          backgroundColor: SOFT_PURPLE,
+          color: PRIMARY,
         }}
       >
         <WalletCards size={28} />
@@ -273,7 +275,7 @@ function EmptyContributions({
 
       <p
         className="mx-auto mt-2 max-w-md text-sm leading-6"
-        style={{ color: GRAY }}
+        style={{ color: MUTED }}
       >
         Once you make your first contribution, it
         will appear here so you can track your savings
@@ -285,10 +287,10 @@ function EmptyContributions({
         onClick={onCreate}
         className="mt-6 min-h-12 rounded-xl px-5 text-sm font-semibold text-white transition hover:opacity-90"
         style={{
-          backgroundColor: PURPLE,
+          backgroundColor: PRIMARY,
         }}
       >
-        View my plans
+        Make contribution
       </button>
     </section>
   );

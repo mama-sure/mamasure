@@ -23,18 +23,19 @@ export async function apiClient<T>(
     data: { session },
   } = await supabase.auth.getSession();
 
-  if (!session?.access_token) {
-    throw new ApiError("Authentication session not found.", 401);
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+    ...((options.headers as Record<string, string> ?? {})),
+  };
+
+  if (session?.access_token) {
+    headers.Authorization = `Bearer ${session.access_token}`;
   }
 
   const response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${session.access_token}`,
-      ...(options.headers ?? {}),
-    },
+    headers,
     cache: "no-store",
   });
 

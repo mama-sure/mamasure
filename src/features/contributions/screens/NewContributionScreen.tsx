@@ -43,11 +43,15 @@ function formatCurrency(value: string | number) {
     currency: "KES",
     maximumFractionDigits: 0,
   }).format(Number(value));
+
+
 }
 
 
 function normalizeStatus(status?: string) {
   return String(status ?? "").toLowerCase();
+
+
 }
 
 
