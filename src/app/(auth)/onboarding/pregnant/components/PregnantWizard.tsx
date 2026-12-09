@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useRef, useEffect, type CSSProperties } from "react";
+import { ReactNode, useRef, useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeftIcon } from "@/components/icons";
@@ -134,8 +134,13 @@ function PregnantProgressStepper({
     12: "Contribute",
   };
 
-  // On mobile, show only current step with previous/next indicators
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+  // On mobile, show only current step with previous/next indicators.
+  // Rendered after hydration so server and client markup match (React #418).
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 640);
+  }, []);
 
   if (isMobile) {
     return (
