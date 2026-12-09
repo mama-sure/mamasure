@@ -1,5 +1,4 @@
-import Navbar from "@/components/layout/navbar/Navbar";
-import Footer from "@/components/layout/Footer"; 
+import Footer from "@/components/layout/Footer";
 
 export default function BlogLayout({
   children,
@@ -8,7 +7,6 @@ export default function BlogLayout({
 }) {
   return (
     <div className="min-h-screen bg-white text-gray-900">
-      <Navbar />
       <div className="bg-white">{children}</div>
       <Footer />
     </div>
