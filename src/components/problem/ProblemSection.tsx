@@ -25,7 +25,7 @@ export default function ProblemSection() {
 
     if (!section) return;
 
-    const reduceMotion = window.matchMedia(
+    const reduceMotion = typeof window !== "undefined" && window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 

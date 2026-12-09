@@ -92,6 +92,7 @@ export default function StepCard({
      HOVER / FOCUS: magnetic 3D tilt, lift, phone depth
   ------------------------------------------------------- */
   useEffect(() => {
+    if (typeof window === "undefined") return;
     const li = liRef.current;
     const card = cardRef.current;
     if (!li || !card) return;

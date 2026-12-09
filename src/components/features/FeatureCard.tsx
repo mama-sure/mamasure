@@ -56,7 +56,7 @@ export default function FeatureCard({
     const li = liRef.current;
     const circle = iconRef.current;
     if (!li || !circle || reduced) return;
-    if (!window.matchMedia("(hover: hover)").matches) return;
+    if (typeof window === "undefined" || !window.matchMedia("(hover: hover)").matches) return;
 
     let current: AnimInstance | null = null;
 

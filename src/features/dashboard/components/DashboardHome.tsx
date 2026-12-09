@@ -206,7 +206,7 @@ function dateValue(c: Contribution) {
 /* -------------------------------------------------------------------------- */
 
 /** Today's date, available only after hydration so server and client markup match. */
-function useToday() {
+function useToday(): Date | null {
   const [today, setToday] = useState<Date | null>(null);
   useEffect(() => {
     const id = requestAnimationFrame(() => setToday(new Date()));
@@ -215,12 +215,16 @@ function useToday() {
   return today;
 }
 
-function subscribeOnline(callback: () => void) {
-  window.addEventListener("online", callback);
-  window.addEventListener("offline", callback);
+/** Online status, available only after hydration so server and client markup match. */
+function subscribeOnline(callback: (online: boolean) => void): () => void {
+  // Only run in client
+  if (typeof window === "undefined") return () => {};
+
+  window.addEventListener("online", () => callback(true));
+  window.addEventListener("offline", () => callback(false));
   return () => {
-    window.removeEventListener("online", callback);
-    window.removeEventListener("offline", callback);
+    window.removeEventListener("online", () => callback(true));
+    window.removeEventListener("offline", () => callback(false));
   };
 }
 
@@ -240,10 +244,14 @@ function usePullToRefresh(refresh: () => void) {
   const pullRef = useRef(0);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const phone = window.matchMedia("(max-width: 767px)");
 
     const onStart = (e: TouchEvent) => {
+      if (typeof window === "undefined") return;
       const touch = e.touches[0];
+      // Check these values only after hydration when window is available
       startY.current = touch && phone.matches && window.scrollY <= 0 ? touch.clientY : null;
     };
     const onMove = (e: TouchEvent) => {

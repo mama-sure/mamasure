@@ -7,7 +7,6 @@ import {
   useId,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import {
   animate,
@@ -82,18 +81,18 @@ const qsa = (root: ParentNode, selector: string): HTMLElement[] =>
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
-function subscribeReduced(onChange: () => void): () => void {
-  const mq = window.matchMedia(REDUCED_QUERY);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-}
-
 function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribeReduced,
-    () => window.matchMedia(REDUCED_QUERY).matches,
-    () => false,
-  );
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(REDUCED_QUERY);
+    const handler = () => setReduced(mq.matches);
+    setReduced(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  return reduced;
 }
 
 /* =========================================================
@@ -581,7 +580,9 @@ function FounderCard({ founder }: { founder: Founder }) {
           ref={dialogRef}
           aria-labelledby={titleId}
           onClose={() => {
-            document.body.style.overflow = "";
+            if (typeof document !== "undefined") {
+              document.body.style.overflow = "";
+            }
           }}
           onClick={(event) => {
             // A click on the backdrop (the dialog element itself) closes it.

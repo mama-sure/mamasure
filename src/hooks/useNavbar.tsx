@@ -17,8 +17,9 @@ export function useNavbar() {
     setIsOpen((prev) => !prev);
   }, []);
 
-  // Lock body scroll when drawer is open
+  // Lock body scroll when drawer is open (runs only in client)
   useEffect(() => {
+    if (typeof document === "undefined") return;
     document.body.style.overflow = isOpen ? "hidden" : "";
 
     return () => {
@@ -26,8 +27,10 @@ export function useNavbar() {
     };
   }, [isOpen]);
 
-  // Close on Escape key
+  // Close on Escape key (runs only in client)
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeMenu();

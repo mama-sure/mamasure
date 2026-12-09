@@ -675,7 +675,9 @@ export default function PlanningScreen() {
                       planning_method: projection.planning_method,
                     });
 
-                    window.location.href = `/dashboard/plans/${plan.id}`;
+                    if (typeof window !== "undefined") {
+                      window.location.href = `/dashboard/plans/${plan.id}`;
+                    }
                   } catch (err) {
                     console.error("Failed to create MamaSure plan:", err);
 

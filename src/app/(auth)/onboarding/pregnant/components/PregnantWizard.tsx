@@ -135,11 +135,14 @@ function PregnantProgressStepper({
   };
 
   // On mobile, show only current step with previous/next indicators.
-  // Rendered after hydration so server and client markup match (React #418).
+  // Marked `isMobile` state to prevent hydration mismatch (React #418).
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 640);
+    // Only access window after hydration when it's guaranteed to exist
+    if (typeof window !== "undefined") {
+      setIsMobile(window.innerWidth < 640);
+    }
   }, []);
 
   if (isMobile) {

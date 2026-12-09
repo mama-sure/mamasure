@@ -7,7 +7,13 @@ import { Glyph } from "./icons";
 import type { PreparingStep } from "@/features/onboarding/types/preparing";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Check if reduced motion is preferred. Hydration-safe - only runs in client. */
+function isReducedMotion(): boolean {
+  return typeof window !== "undefined"
+    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    : false;
+}
 
 const JOURNEY = ["Plan", "Prepare", "Protect"] as const;
 const CURRENT_JOURNEY = 1; // "Prepare"
@@ -91,11 +97,12 @@ export function PreparingWizard({ currentStep, onBack, children, completed = fal
 
   // Step transition: content slides in from the direction of travel, staggered.
   useIsoLayoutEffect(() => {
+    if (typeof window === "undefined") return;
     const dir = stepNumber >= prev.current ? 1 : -1;
     prev.current = stepNumber;
     window.scrollTo({ top: 0 });
     const root = contentRef.current;
-    if (!root || completed || reduced()) return;
+    if (!root || completed || isReducedMotion()) return;
     const anim = animate(root.querySelectorAll("[data-reveal]"), {
       opacity: [0, 1],
       translateX: [dir * 20, 0],
@@ -110,7 +117,7 @@ export function PreparingWizard({ currentStep, onBack, children, completed = fal
 
   // Completion moment.
   useEffect(() => {
-    if (!completed || !doneRef.current || reduced()) return;
+    if (!completed || !doneRef.current || isReducedMotion()) return;
     const anim = animate(doneRef.current.querySelectorAll("[data-pop]"), {
       opacity: [0, 1],
       scale: [0.7, 1],

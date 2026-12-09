@@ -1,7 +1,6 @@
 import {
   useEffect,
   useState,
-  useSyncExternalStore,
   type RefObject,
 } from "react";
 import { createScope, createTimeline, stagger } from "animejs";
@@ -18,19 +17,18 @@ export const REVEAL = "opacity-0 will-change-transform motion-reduce:opacity-100
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
-function subscribe(onChange: () => void): () => void {
-  const mq = window.matchMedia(REDUCED_QUERY);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-}
-
-/** Live `window.matchMedia("(prefers-reduced-motion: reduce)")`. */
 export function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(REDUCED_QUERY).matches,
-    () => false,
-  );
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(REDUCED_QUERY);
+    const handler = () => setReduced(mq.matches);
+    setReduced(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  return reduced;
 }
 
 /* ---------- IntersectionObserver, fire-once ---------- */
