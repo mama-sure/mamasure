@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState, FormEvent } from "react";
 import { CheckBadgeIcon, CalendarIcon } from "./PreparingIcons";
 import type { TargetDateOption } from "@/features/onboarding/types/preparing";
 import { TARGET_DATE_OPTIONS } from "@/features/onboarding/types/preparing";
@@ -28,6 +30,15 @@ export function TargetDateSelection({
   error,
 }: TargetDateSelectionProps) {
   const [errorState, setErrorState] = useState("");
+  const [minDate, setMinDate] = useState("");
+  const [maxDate, setMaxDate] = useState("");
+
+  useEffect(() => {
+    const today = new Date();
+    const oneYearFromNow = new Date(today.getTime() + 365 * 24 * 60 * 60 * 1000);
+    setMinDate(today.toISOString().split("T")[0]);
+    setMaxDate(oneYearFromNow.toISOString().split("T")[0]);
+  }, []);
 
   const isSelected = (value: TargetDateOption) => selectedValue === value;
   const showDatePicker = selectedValue === "set_date";
@@ -43,10 +54,7 @@ export function TargetDateSelection({
     }
 
     try {
-      await saveTargetDate({ 
-        target_date: showDatePicker ? targetDate : null, 
-        target_date_option: selectedValue 
-      });
+      await saveTargetDate({ target_date: showDatePicker ? targetDate : null, target_date_option: selectedValue });
       onContinue();
     } catch (err) {
       setErrorState(err instanceof Error ? err.message : "Failed to save. Please try again.");
@@ -75,11 +83,7 @@ export function TargetDateSelection({
           return (
             <label
               key={option.value}
-              className={`relative flex cursor-pointer items-center gap-4 rounded-xl border-2 p-4 transition-all duration-200 ${
-                selected
-                  ? "bg-[#F3E8FF] border-[#9333EA] shadow-[0_0_0_1px_#9333EA]"
-                  : "bg-white border-neutral-200 hover:border-[#9333EA]/50 hover:bg-[#FAF5FF]"
-              }`}
+              className={`relative flex cursor-pointer items-center gap-4 rounded-xl border-2 p-4 transition-all duration-200 ${selected ? "bg-[#F3E8FF] border-[#9333EA] shadow-[0_0_0_1px_#9333EA]" : "bg-white border-neutral-200 hover:border-[#9333EA]/50 hover:bg-[#FAF5FF]"}`}
             >
               <input
                 type="radio"
@@ -131,9 +135,10 @@ export function TargetDateSelection({
             type="date"
             value={targetDate || ""}
             onChange={(e) => onDateChange(e.target.value)}
-            min={new Date().toISOString().split("T")[0]}
+            min={minDate}
+            max={maxDate}
             className="w-full px-4 py-3 text-base text-black bg-white border-2 border-[#9333EA]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#9333EA]/20 focus:border-[#9333EA]"
-            style={{ color: '#000' }}
+            style={{ color: "#000" }}
           />
           {targetDate && (
             <p className="mt-2 text-sm text-[#9333EA] font-medium">

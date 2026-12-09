@@ -215,7 +215,7 @@ export default function Footer() {
         <div className="border-t border-purple-900/15 py-6">
           <div className="flex flex-col gap-5 text-sm text-slate-600 lg:flex-row lg:items-center lg:justify-between">
             <p>
-              © {new Date().getFullYear()} Mama Sure. All rights reserved.
+              © {2026} Mama Sure. All rights reserved.
             </p>
 
             <nav aria-label="Legal">

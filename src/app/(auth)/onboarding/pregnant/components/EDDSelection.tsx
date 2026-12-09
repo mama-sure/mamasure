@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { CalendarIcon, CheckBadgeIcon } from "./PregnantIcons";
 import { saveEDD } from "@/features/onboarding/pregnant/services/pregnant.api";
 
@@ -20,6 +20,23 @@ export function EDDSelection({
   error,
 }: EDDSelectionProps) {
   const [errorState, setErrorState] = useState("");
+  const [minDate, setMinDate] = useState("");
+  const [maxDate, setMaxDate] = useState("");
+
+  useEffect(() => {
+    const today = new Date();
+    const oneYearFromNow = new Date(today.getTime() + 365 * 24 * 60 * 60 * 1000);
+    setMinDate(today.toISOString().split("T")[0]);
+    setMaxDate(oneYearFromNow.toISOString().split("T")[0]);
+  }, []);
+
+  const formattedDate = selectedValue
+    ? new Date(selectedValue).toLocaleDateString("en-KE", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : null;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,14 +55,6 @@ export function EDDSelection({
       setErrorState(err instanceof Error ? err.message : "Failed to save. Please try again.");
     }
   };
-
-  const formattedDate = selectedValue 
-    ? new Date(selectedValue).toLocaleDateString("en-KE", { 
-        year: "numeric", 
-        month: "long", 
-        day: "numeric" 
-      })
-    : null;
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6 sm:space-y-8">
@@ -79,25 +88,25 @@ export function EDDSelection({
             type="date"
             value={selectedValue || ""}
             onChange={(e) => onSelect(e.target.value)}
-            min={new Date().toISOString().split("T")[0]}
-            max={new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split("T")[0]}
+            min={minDate}
+            max={maxDate}
             className="w-full pl-12 pr-4 py-4 text-base text-black bg-white border-2 border-[#9333EA]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9333EA]/20 focus:border-[#9333EA]"
-            style={{ color: '#000' }}
+            style={{ color: "#000" }}
           />
-        </div>
-        {formattedDate && (
-          <div className="mt-4 p-4 rounded-xl bg-white border border-neutral-200">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-                <CheckBadgeIcon className="size-5" />
-              </div>
-              <div>
-                <p className="text-sm text-neutral-600">Selected delivery date</p>
-                <p className="text-base font-semibold text-emerald-800">{formattedDate}</p>
+          {formattedDate && (
+            <div className="mt-4 p-4 rounded-xl bg-white border border-neutral-200">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                  <CheckBadgeIcon className="size-5" />
+                </div>
+                <div>
+                  <p className="text-sm text-neutral-600">Selected delivery date</p>
+                  <p className="text-base font-semibold text-emerald-800">{formattedDate}</p>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {(error || errorState) && (

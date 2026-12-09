@@ -7,7 +7,6 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   useTransition,
 } from "react";
 import {
@@ -215,17 +214,26 @@ function useToday(): Date | null {
   return today;
 }
 
-/** Online status, available only after hydration so server and client markup match. */
-function subscribeOnline(callback: (online: boolean) => void): () => void {
-  // Only run in client
-  if (typeof window === "undefined") return () => {};
+/** Online status hook to avoid hydration mismatch. */
+function useOnlineStatus(): boolean {
+  const [online, setOnline] = useState(true);
 
-  window.addEventListener("online", () => callback(true));
-  window.addEventListener("offline", () => callback(false));
-  return () => {
-    window.removeEventListener("online", () => callback(true));
-    window.removeEventListener("offline", () => callback(false));
-  };
+  useEffect(() => {
+    setOnline(navigator.onLine);
+
+    const handleOnline = () => setOnline(true);
+    const handleOffline = () => setOnline(false);
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
+
+  return online;
 }
 
 function useRefresh() {
@@ -980,7 +988,7 @@ interface DashboardHomeProps {
 
 export default function DashboardHome({ data, fullName, withNavigation = true, loadError = false }: DashboardHomeProps) {
   const today = useToday();
-  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
+  const online = useOnlineStatus();
   const { refresh, refreshing } = useRefresh();
   const pull = usePullToRefresh(refresh);
 
