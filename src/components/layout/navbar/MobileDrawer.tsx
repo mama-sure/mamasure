@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
 import Logo from "./Logo";
@@ -17,6 +18,11 @@ export default function MobileDrawer({
   isOpen,
   onClose,
 }: MobileDrawerProps) {
+  const [year, setYear] = useState(0);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
   const variantClasses = {
     primary:
       "bg-purple-700 text-white hover:bg-purple-800",
@@ -96,7 +102,7 @@ export default function MobileDrawer({
           </p>
 
           <p className="mt-2 text-center text-xs text-gray-400">
-            © {new Date().getFullYear()} MamaSure
+            {year > 0 ? `© ${year} MamaSure` : null}
           </p>
         </div>
       </aside>
