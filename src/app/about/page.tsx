@@ -14,8 +14,8 @@ import {
   createTimeline,
   stagger,
   svg,
-  utils,
 } from "animejs";
+import { usePrefersReducedMotion } from "@/components/features/motion";
 import {
   ArrowDown,
   ArrowRight,
@@ -79,20 +79,15 @@ const HIDDEN = "opacity-0 motion-reduce:opacity-100";
 const qsa = (root: ParentNode, selector: string): HTMLElement[] =>
   Array.from(root.querySelectorAll<HTMLElement>(selector));
 
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
+/** Seeded pseudo-random for consistent SSR/client values. */
+let seed = 1;
+function seededRandom(min: number, max: number): number {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return min + (seed / 0xffffffff) * (max - min);
+}
 
-function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia(REDUCED_QUERY);
-    const handler = () => setReduced(mq.matches);
-    setReduced(mq.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  return reduced;
+function resetSeed() {
+  seed = 1;
 }
 
 /* =========================================================
@@ -470,7 +465,7 @@ function FounderCard({ founder }: { founder: Founder }) {
 
   const openProfile = () => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog || typeof document === "undefined") return;
 
     document.body.style.overflow = "hidden";
     dialog.showModal();
@@ -511,7 +506,9 @@ function FounderCard({ founder }: { founder: Founder }) {
   // Always release the scroll lock, however the dialog closes.
   useEffect(() => {
     return () => {
-      document.body.style.overflow = "";
+      if (typeof document !== "undefined") {
+        document.body.style.overflow = "";
+      }
     };
   }, []);
 
@@ -854,7 +851,7 @@ export default function AboutPage() {
         const loop = animate(el, {
           translateY: [0, -amp, 0, amp, 0],
           duration: slow ? 10000 : 7000,
-          delay: utils.random(0, 1500),
+          delay: seededRandom(0, 1500),
           ease: "inOutSine",
           loop: true,
         });

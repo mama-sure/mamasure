@@ -30,6 +30,12 @@ function parseStat(text: string): ParsedStat | null {
   };
 }
 
+/** Format number without locale-specific issues. */
+function formatNumber(value: number, decimals: number): string {
+  const factor = Math.pow(10, decimals);
+  return (Math.round(value * factor) / factor).toFixed(decimals);
+}
+
 /**
  * Counts the number inside `text` up from 0 when scrolled into view.
  * The animated text is aria-hidden; the real value is read once by
@@ -51,7 +57,7 @@ export default function CountUp({
     const el = valueRef.current;
     if (!el || !parsed || reduced) return;
 
-    el.textContent = `${parsed.prefix}${(0).toFixed(parsed.decimals)}${parsed.suffix}`;
+    el.textContent = `${parsed.prefix}${formatNumber(0, parsed.decimals)}${parsed.suffix}`;
     return () => {
       el.textContent = text;
     };
@@ -73,7 +79,7 @@ export default function CountUp({
         ease: "out(4)",
         modifier: utils.round(decimals), // v4 equivalent of `round`
         onUpdate: () => {
-          el.textContent = `${prefix}${state.value.toFixed(decimals)}${suffix}`;
+          el.textContent = `${prefix}${formatNumber(state.value, decimals)}${suffix}`;
         },
         onComplete: () => {
           el.textContent = text;

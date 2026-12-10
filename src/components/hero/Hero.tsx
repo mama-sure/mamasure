@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   animate,
   createAnimatable,
@@ -11,6 +11,7 @@ import {
   stagger,
   utils,
 } from "animejs";
+import { usePrefersReducedMotion } from "@/components/features/motion";
 import {
   ArrowRight,
   Baby,
@@ -47,6 +48,17 @@ const qsa = (root: ParentNode, selector: string): HTMLElement[] =>
 
 const clamp = (n: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, n));
+
+/** Seeded pseudo-random for consistent SSR/client values. */
+let seed = 1;
+function seededRandom(min: number, max: number): number {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return min + (seed / 0xffffffff) * (max - min);
+}
+
+function resetSeed() {
+  seed = 1;
+}
 
 /** Glow used by the journey cards (rgb triplet -> box-shadow string). */
 const cardShadow = (rgb: string, lit: boolean): string =>
@@ -208,12 +220,13 @@ function playEntrance(container: HTMLElement): Cleanup {
 
   if (countEl) {
     const target = Number(countEl.dataset.count ?? SAVED_AMOUNT);
-    const fmt = new Intl.NumberFormat("en-KE");
+    // Use a fixed format that works both on server and client
+    const fmt = (n: number) => n.toLocaleString("en-US");
     const state = { value: 0 };
 
-    countEl.textContent = fmt.format(0);
+    countEl.textContent = fmt(0);
     restoreCount = () => {
-      countEl.textContent = fmt.format(target);
+      countEl.textContent = fmt(target);
     };
 
     animate(state, {
@@ -222,10 +235,10 @@ function playEntrance(container: HTMLElement): Cleanup {
       delay: 1100,
       ease: "out(4)",
       onUpdate: () => {
-        countEl.textContent = fmt.format(Math.round(state.value));
+        countEl.textContent = fmt(Math.round(state.value));
       },
       onComplete: () => {
-        countEl.textContent = fmt.format(target);
+        countEl.textContent = fmt(target);
       },
     });
   }
@@ -251,14 +264,15 @@ function playEntrance(container: HTMLElement): Cleanup {
 ========================================================= */
 
 function playAmbient(root: HTMLElement): void {
+  resetSeed();
   qsa(root, "[data-float]").forEach((el, i) => {
     const amp = Number(el.dataset.float ?? 8);
     const dir = i % 2 === 0 ? 1 : -1;
 
     animate(el, {
       translateY: amp * dir,
-      duration: utils.random(2600, 4200),
-      delay: utils.random(0, 1400),
+      duration: seededRandom(2600, 4200),
+      delay: seededRandom(0, 1400),
       ease: "inOutSine",
       alternate: true,
       loop: true,
@@ -266,9 +280,9 @@ function playAmbient(root: HTMLElement): void {
 
     animate(el, {
       translateX: amp * 0.6 * -dir,
-      rotate: dir * utils.random(1, 4),
-      duration: utils.random(4200, 6800),
-      delay: utils.random(0, 1800),
+      rotate: dir * seededRandom(1, 4),
+      duration: seededRandom(4200, 6800),
+      delay: seededRandom(0, 1800),
       ease: "inOutSine",
       alternate: true,
       loop: true,
@@ -283,6 +297,9 @@ function playAmbient(root: HTMLElement): void {
 ========================================================= */
 
 function setupParallax(root: HTMLElement): Cleanup {
+  // Guard against SSR
+  if (typeof window === "undefined") return noop;
+  
   const stage = root.querySelector<HTMLElement>("#hero");
   const tiltEl = root.querySelector<HTMLElement>("[data-tilt]");
   if (!stage || !tiltEl) return noop;
@@ -310,6 +327,8 @@ function setupParallax(root: HTMLElement): Cleanup {
   const onMove = (e: PointerEvent): void => {
     if (e.pointerType !== "mouse") return;
     const r = stage.getBoundingClientRect();
+    // Guard against zero dimensions during hydration
+    if (r.width === 0 || r.height === 0) return;
     const nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
     const ny = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
 
@@ -467,24 +486,23 @@ function bindCta(cta: HTMLElement): Cleanup {
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  const [finePointer, setFinePointer] = useState(false);
+
+  useEffect(() => {
+    // Detect fine pointer client-side only
+    if (typeof window !== "undefined") {
+      setFinePointer(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+    }
+  }, []);
 
   useEffect(() => {
     const root = heroRef.current;
     if (!root) return;
 
-    const scope = createScope({
-      root,
-      mediaQueries: {
-        reduceMotion: "(prefers-reduced-motion: reduce)",
-        finePointer: "(hover: hover) and (pointer: fine)",
-      },
-    });
+    const scope = createScope({ root });
 
-    scope.add((self) => {
-      const matches = (self?.matches ?? {}) as Record<string, boolean>;
-      const reduceMotion = Boolean(matches.reduceMotion);
-      const finePointer = Boolean(matches.finePointer);
-
+    scope.add(() => {
       const cleanups: Cleanup[] = [];
 
       /*
@@ -492,7 +510,7 @@ export default function HeroSection() {
        * no ambient loops, no parallax, no movement on hover.
        * Only a colour/shadow change remains as hover feedback.
        */
-      if (reduceMotion) {
+      if (reduced) {
         qsa(root, "[data-hero]").forEach((el) => {
           el.style.opacity = "1";
         });
@@ -525,7 +543,7 @@ export default function HeroSection() {
     });
 
     return () => scope.revert();
-  }, []);
+  }, [reduced, finePointer]);
 
   return (
     <div ref={heroRef}>
@@ -570,7 +588,7 @@ function MobileHero() {
   return (
     <section
       id="hero-mobile"
-      className="relative mt-[68px] overflow-hidden bg-[#FBF8FC] lg:hidden"
+      className="relative overflow-hidden bg-[#FBF8FC] lg:hidden"
     >
       <div className="relative mx-auto max-w-[560px]">
         {/* ---------- HERO VISUAL STAGE ---------- */}
@@ -773,7 +791,7 @@ function DesktopHero() {
       {/* HERO */}
       <section
         id="hero"
-        className="relative mt-[68px] min-h-[calc(100svh-68px)] overflow-hidden bg-[#F3E4F4]"
+        className="relative min-h-[calc(100svh-81px)] overflow-hidden bg-[#F3E4F4]"
         style={{
           backgroundImage:
             "radial-gradient(900px 600px at 8% 0%, #FBF1FB 0%, transparent 60%), radial-gradient(700px 500px at 60% 100%, #EBCBEF 0%, transparent 70%)",
@@ -971,7 +989,7 @@ function DesktopHero() {
             LEFT CONTENT
         ================================================= */}
 
-        <div className="relative z-30 mx-auto flex min-h-[calc(100svh-68px)] max-w-[1440px] flex-col justify-center px-12">
+        <div className="relative z-30 mx-auto flex min-h-[calc(100svh-81px)] max-w-[1440px] flex-col justify-center px-12">
           <div className="w-[56%] py-14">
             {/* Main headline */}
             <h1 className="max-w-[700px] text-[clamp(2.75rem,5.4vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-black">

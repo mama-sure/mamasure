@@ -1,6 +1,7 @@
 import {
   useEffect,
   useState,
+  useSyncExternalStore,
   type RefObject,
 } from "react";
 
@@ -15,23 +16,33 @@ export const clamp = (n: number, min: number, max: number): number =>
 export const qsa = (root: ParentNode, selector: string): HTMLElement[] =>
   Array.from(root.querySelectorAll<HTMLElement>(selector));
 
-/* ---------- prefers-reduced-motion (live) ---------- */
+/* ---------- prefers-reduced-motion (live, hydration-safe) ---------- */
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
-/** Live `window.matchMedia("(prefers-reduced-motion: reduce)")`. */
+function getReducedSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia(REDUCED_QUERY).matches;
+}
+
+function getReducedServerSnapshot(): boolean {
+  return false;
+}
+
+function subscribeReduced(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia(REDUCED_QUERY);
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+/** Live `window.matchMedia("(prefers-reduced-motion: reduce)")` - hydration safe. */
 export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia(REDUCED_QUERY);
-    const handler = () => setReduced(mq.matches);
-    setReduced(mq.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  return reduced;
+  return useSyncExternalStore(
+    subscribeReduced,
+    getReducedSnapshot,
+    getReducedServerSnapshot
+  );
 }
 
 /* ---------- IntersectionObserver, fire-once ---------- */
