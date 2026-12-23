@@ -81,13 +81,10 @@ const qsa = (root: ParentNode, selector: string): HTMLElement[] =>
 
 /** Seeded pseudo-random for consistent SSR/client values. */
 let seed = 1;
+
 function seededRandom(min: number, max: number): number {
   seed = (seed * 1664525 + 1013904223) >>> 0;
   return min + (seed / 0xffffffff) * (max - min);
-}
-
-function resetSeed() {
-  seed = 1;
 }
 
 /* =========================================================

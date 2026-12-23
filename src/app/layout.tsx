@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Poppins } from "next/font/google";
 
 import "./globals.css";
 
 import TawkWidget from "@/components/TawkWidget";
+import { IdleSession } from "@/components/auth/IdleSession";
 
-const SITE_TITLE = "MamaSure — Plan for Motherhood Before the Journey Begins";
+export const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const SITE_TITLE = "Mama sure — Plan for Motherhood Before the Journey Begins";
 const SITE_DESCRIPTION =
   "Africa's maternal healthcare planning platform. Prepare financially for pregnancy, delivery and maternal care through trusted hospital partnerships and smart savings planning.";
 
@@ -16,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    siteName: "MamaSure",
+    siteName: "Mama sure",
     type: "website",
     locale: "en_KE",
   },
@@ -87,13 +96,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={poppins.className}>
       <body className="min-h-screen bg-white font-sans antialiased">
         <div className="flex min-h-screen flex-col">
           <main className="flex-1">{children}</main>
         </div>
 
         <TawkWidget />
+
+        <IdleSession />
 
         {/* Google Analytics */}
         <Script
@@ -119,6 +130,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
+
+        {/* Sync localStorage auth token → ms_auth cookie for middleware */}
+        <Script id="auth-cookie-sync" strategy="afterInteractive">
+          {"(function syncAuthCookie() { try { var hasToken = !!localStorage.getItem(\"mamasure_access\"); var hasCookie = document.cookie.split(\";\").some(function(c) { return c.trim().startsWith(\"ms_auth=\"); }); if (hasToken && !hasCookie) { document.cookie = \"ms_auth=1; path=/; max-age=3600; SameSite=Lax\"; } } catch (e) {} })();"}
+        </Script>
       </body>
     </html>
   );
