@@ -6,6 +6,7 @@ function buildClient(): SanityClient {
   if (!projectId || !dataset) {
     return {
       fetch: async () => null as unknown,
+      isReady: false,
     } as unknown as SanityClient;
   }
 
