@@ -9,7 +9,7 @@
     "lint": "eslint",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare deploy --name mamasure-preview",
-    "cf:deploy": "opennextjs-cloudflare deploy --name mamasure"
+    "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.20",
