@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -18,23 +19,25 @@ const SIGNUP_URL = "https://surveymars.com/q/NCVBi4nlK";
 export default function ProblemSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const scopeRef = useRef<ReturnType<typeof createScope> | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
 
-    const reduceMotion = typeof window !== "undefined" && window.matchMedia(
+    const revealElements = section.querySelectorAll(
+      "[data-problem-reveal], [data-insight-reveal]",
+    );
+
+    const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (reduceMotion) {
-      setIsVisible(true);
-
-      animate("[data-problem-reveal]", {
+      animate(revealElements, {
         opacity: 1,
         translateY: 0,
+        scale: 1,
         duration: 0,
       });
 
@@ -45,17 +48,12 @@ export default function ProblemSection() {
       ([entry]) => {
         if (!entry?.isIntersecting) return;
 
-        setIsVisible(true);
         observer.disconnect();
 
-        /*
-         * Anime.js createScope().add() expects the callback to return
-         * void or a cleanup callback. animate() returns a JSAnimation,
-         * so we intentionally do not return the animation here.
-         */
         scopeRef.current = createScope({
           root: section,
         }).add(() => {
+          // Reveal the problem section content.
           animate(
             "[data-problem-badge], [data-problem-heading], [data-problem-copy], [data-problem-tagline]",
             {
@@ -66,6 +64,41 @@ export default function ProblemSection() {
               ease: "outCubic",
             },
           );
+
+          // Reveal the insight banner content.
+          animate("[data-insight-reveal]", {
+            opacity: [0, 1],
+            translateY: [24, 0],
+            duration: 750,
+            delay: stagger(100, {
+              start: 100,
+            }),
+            ease: "outCubic",
+          });
+
+          // Rotate decorative rings.
+          animate("[data-insight-ring]", {
+            rotate: "1turn",
+            duration: 20000,
+            ease: "linear",
+            loop: true,
+          });
+
+          animate("[data-insight-ring-secondary]", {
+            rotate: "-1turn",
+            duration: 26000,
+            ease: "linear",
+            loop: true,
+          });
+
+          // Float the lightbulb.
+          animate("[data-insight-bulb]", {
+            translateY: [-4, 4],
+            duration: 3000,
+            ease: "inOutSine",
+            alternate: true,
+            loop: true,
+          });
         });
       },
       {
@@ -99,10 +132,7 @@ export default function ProblemSection() {
         lg:py-28
       "
     >
-      {/* =====================================================
-          DECORATIVE BACKGROUND
-      ====================================================== */}
-
+      {/* Decorative background */}
       <div
         aria-hidden
         className="
@@ -154,10 +184,7 @@ export default function ProblemSection() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* ===================================================
-            HEADER
-        ==================================================== */}
-
+        {/* Header */}
         <div className="text-center">
           {/* Badge */}
           <div
@@ -267,10 +294,7 @@ export default function ProblemSection() {
           </p>
         </div>
 
-        {/* ===================================================
-            PROBLEM CARDS
-        ==================================================== */}
-
+        {/* Problem cards */}
         <div
           className="
             -mx-4
@@ -296,61 +320,58 @@ export default function ProblemSection() {
             lg:pb-0
           "
         >
-           <ProblemCard
-             icon={
-               <Coins className="h-6 w-6 text-purple-700 sm:h-7 sm:w-7" />
-             }
-             image="/problem-cost.jpg"
-             alt="Illustration showing high maternity healthcare costs with coins and medical symbols"
-             statistic="KES 100K+"
-             statisticValue={100}
-             statisticPrefix="KES "
-             statisticSuffix="K+"
-             statisticLabel="Average private maternity journey"
-             title="Unexpected costs"
-             description="Delivery, antenatal care, emergencies and newborn expenses often arrive without adequate financial preparation."
-             footer="Costs can exceed KES 100,000"
-             footerColor="bg-purple-100 text-purple-700"
-           />
+          <ProblemCard
+            icon={
+              <Coins className="h-6 w-6 text-purple-700 sm:h-7 sm:w-7" />
+            }
+            image="/problem-cost.jpg"
+            alt="Illustration showing high maternity healthcare costs with coins and medical symbols"
+            statistic="KES 100K+"
+            statisticValue={100}
+            statisticPrefix="KES "
+            statisticSuffix="K+"
+            statisticLabel="Average private maternity journey"
+            title="Unexpected costs"
+            description="Delivery, antenatal care, emergencies and newborn expenses often arrive without adequate financial preparation."
+            footer="Costs can exceed KES 100,000"
+            footerColor="bg-purple-100 text-purple-700"
+          />
 
-           <ProblemCard
-             icon={
-               <Hospital className="h-6 w-6 text-pink-600 sm:h-7 sm:w-7" />
-             }
-             image="/problem-hospital.jpg"
-             alt="Illustration of a hospital building representing healthcare access challenges"
-             statistic="26%"
-             statisticValue={26}
-             statisticSuffix="%"
-             statisticLabel="Healthcare costs paid out-of-pocket"
-             title="Difficult decisions"
-             description="Many families delay treatment or settle for lower-quality healthcare simply because finances become a barrier."
-             footer="Care should never be compromised"
-             footerColor="bg-pink-100 text-pink-600"
-           />
+          <ProblemCard
+            icon={
+              <Hospital className="h-6 w-6 text-pink-600 sm:h-7 sm:w-7" />
+            }
+            image="/problem-hospital.jpg"
+            alt="Illustration of a hospital building representing healthcare access challenges"
+            statistic="26%"
+            statisticValue={26}
+            statisticSuffix="%"
+            statisticLabel="Healthcare costs paid out-of-pocket"
+            title="Difficult decisions"
+            description="Many families delay treatment or settle for lower-quality healthcare simply because finances become a barrier."
+            footer="Care should never be compromised"
+            footerColor="bg-pink-100 text-pink-600"
+          />
 
-           <ProblemCard
-             icon={
-               <HeartHandshake className="h-6 w-6 text-purple-700 sm:h-7 sm:w-7" />
-             }
-             image="/problem-family.jpg"
-             alt="Illustration of a family holding hands representing emotional and financial support"
-             statistic="75%"
-             statisticValue={75}
-             statisticSuffix="%"
-             statisticLabel="Families would prepare with a trusted platform"
-             title="Emotional & financial strain"
-             description="Loans, fundraising and financial uncertainty create unnecessary stress during one of life's most important journeys."
-             footer="Stress affects both mother and baby"
-             footerColor="bg-purple-100 text-purple-700"
-           />
+          <ProblemCard
+            icon={
+              <HeartHandshake className="h-6 w-6 text-purple-700 sm:h-7 sm:w-7" />
+            }
+            image="/problem-family.jpg"
+            alt="Illustration of a family holding hands representing emotional and financial support"
+            statistic="75%"
+            statisticValue={75}
+            statisticSuffix="%"
+            statisticLabel="Families would prepare with a trusted platform"
+            title="Emotional & financial strain"
+            description="Loans, fundraising and financial uncertainty create unnecessary stress during one of life's most important journeys."
+            footer="Stress affects both mother and baby"
+            footerColor="bg-purple-100 text-purple-700"
+          />
         </div>
 
-        {/* ===================================================
-            INSIGHT BANNER
-        ==================================================== */}
-
-        <InsightBanner isVisible={isVisible} />
+        {/* Insight banner */}
+        <InsightBanner />
       </div>
     </section>
   );
@@ -360,76 +381,9 @@ export default function ProblemSection() {
    INSIGHT BANNER
 =========================================================== */
 
-function InsightBanner({
-  isVisible,
-}: {
-  isVisible: boolean;
-}) {
+function InsightBanner() {
   const bannerRef = useRef<HTMLDivElement>(null);
-  const scopeRef = useRef<ReturnType<typeof createScope> | null>(null);
   const [ctaHovered, setCtaHovered] = useState(false);
-
-  useEffect(() => {
-    if (!isVisible || !bannerRef.current) return;
-
-    const banner = bannerRef.current;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (reduceMotion) {
-      animate("[data-insight-reveal]", {
-        opacity: 1,
-        translateY: 0,
-        scale: 1,
-        duration: 0,
-      });
-
-      return;
-    }
-
-    scopeRef.current = createScope({
-      root: banner,
-    }).add(() => {
-      animate("[data-insight-reveal]", {
-        opacity: [0, 1],
-        translateY: [24, 0],
-        duration: 750,
-        delay: stagger(100, {
-          start: 100,
-        }),
-        ease: "outCubic",
-      });
-
-      animate("[data-insight-ring]", {
-        rotate: "1turn",
-        duration: 20000,
-        ease: "linear",
-        loop: true,
-      });
-
-      animate("[data-insight-ring-secondary]", {
-        rotate: "-1turn",
-        duration: 26000,
-        ease: "linear",
-        loop: true,
-      });
-
-      animate("[data-insight-bulb]", {
-        translateY: [-4, 4],
-        duration: 3000,
-        ease: "inOutSine",
-        alternate: true,
-        loop: true,
-      });
-    });
-
-    return () => {
-      scopeRef.current?.revert();
-      scopeRef.current = null;
-    };
-  }, [isVisible]);
 
   const handleCtaEnter = () => {
     setCtaHovered(true);

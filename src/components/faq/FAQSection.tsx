@@ -1,22 +1,24 @@
+
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { HelpCircle, Info } from "lucide-react";
 
 import FAQItem from "./FAQItem";
-import { FAQ_GROUPS, faqs } from "./faq"; 
+import { FAQ_GROUPS, faqs } from "./faq";
 import WaitlistForm from "./WaitlistForm";
 
 export default function FAQSection() {
   // One answer open at a time. Start with the first question.
-  const [openId, setOpenId] = useState<number | null>(faqs[0]?.id ?? null);
+  const [openId, setOpenId] = useState<number | null>(
+    faqs[0]?.id ?? null
+  );
 
   return (
     <section
       id="faqs"
       className="relative scroll-mt-16 overflow-hidden bg-[#FBF4FC] py-14 sm:scroll-mt-28 sm:py-20 lg:py-28"
-      // Lighter sibling of the hero surface, same lavender glows
+      // Lighter sibling of the hero surface, same lavender glows.
       style={{
         backgroundImage:
           "radial-gradient(900px 600px at 0% 0%, #F3E4F4 0%, transparent 60%), radial-gradient(700px 500px at 100% 55%, #F3E4F4 0%, transparent 70%)",
@@ -24,7 +26,7 @@ export default function FAQSection() {
     >
       {/* Dotted texture, as in the hero */}
       <div
-        aria-hidden
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.3]"
         style={{
           backgroundImage:
@@ -38,10 +40,11 @@ export default function FAQSection() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,4.5fr)_minmax(0,7.5fr)] lg:gap-16 xl:gap-24">
-          {/* ---------------- Left: sticky intro ---------------- */}
+          {/* Left: sticky introduction */}
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="flex w-fit items-center gap-2 rounded-full border border-white bg-white/70 px-4 py-2 shadow-sm backdrop-blur">
               <HelpCircle className="h-4 w-4 shrink-0 text-pink-500" />
+
               <span className="text-sm font-semibold text-pink-600">
                 Got questions? We&apos;ve got answers.
               </span>
@@ -51,6 +54,7 @@ export default function FAQSection() {
               <span className="block text-slate-900">
                 Frequently asked questions
               </span>
+
               <span className="block text-[#D80A68]">
                 Everything you need to know.
               </span>
@@ -62,31 +66,34 @@ export default function FAQSection() {
               future mothers ask before getting started.
             </p>
 
-            {/* Illustration (desktop only, height-capped so sticky always fits) */}
-           
+            {/* Illustration intentionally omitted: no image was rendered here. */}
           </div>
 
-          {/* ---------------- Right: grouped accordion ---------------- */}
+          {/* Right: grouped FAQ accordion */}
           <div className="space-y-12 sm:space-y-14">
             {FAQ_GROUPS.map((group) => {
-              const items = faqs.filter((f) => f.group === group.id);
+              const items = faqs.filter(
+                (faq) => faq.group === group.id
+              );
 
               return (
                 <div key={group.id}>
                   <h3 className="mb-2 flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.14em] text-[#A914C7]">
                     <span
-                      aria-hidden
+                      aria-hidden="true"
                       className="h-2 w-2 rounded-full bg-[#D80A68]"
                     />
+
                     {group.title}
                   </h3>
 
                   {group.note && (
                     <p className="mb-4 mt-3 flex gap-3 border-l-2 border-[#D80A68] pl-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                       <Info
-                        aria-hidden
+                        aria-hidden="true"
                         className="mt-0.5 hidden h-4 w-4 shrink-0 text-[#D80A68] sm:block"
                       />
+
                       <span>{group.note}</span>
                     </p>
                   )}
@@ -102,9 +109,11 @@ export default function FAQSection() {
                         color={faq.color}
                         status={faq.status}
                         isOpen={openId === faq.id}
-                        onToggle={() =>
-                          setOpenId(openId === faq.id ? null : faq.id)
-                        }
+                        onToggle={() => {
+                          setOpenId((currentId) =>
+                            currentId === faq.id ? null : faq.id
+                          );
+                        }}
                       />
                     ))}
                   </div>
@@ -114,27 +123,27 @@ export default function FAQSection() {
           </div>
         </div>
 
-      {/* ---------------- Waitlist ---------------- */}
-      <div className="mt-16 sm:mt-24 lg:mt-28">
-        <WaitlistForm />
+        {/* Waitlist */}
+        <div className="mt-16 sm:mt-24 lg:mt-28">
+          <WaitlistForm />
+        </div>
+
+        {/* FAQPage structured data */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.answer,
+              },
+            })),
+          })}
+        </script>
       </div>
-      
-      {/* FAQPage Schema JSON-LD */}
-      <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": faqs.map((faq) => ({
-            "@type": "Question",
-            "name": faq.question,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": faq.answer
-            }
-          }))
-        })}
-      </script>
-    </div>
-  </section>
+    </section>
   );
 }

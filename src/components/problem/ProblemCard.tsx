@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   type MouseEvent,
   type ReactNode,
@@ -55,14 +56,12 @@ export default function ProblemCard({
 
     if (!card || !statisticElement) return;
 
-    const reduceMotion = typeof window !== "undefined" && window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /*
-     * -------------------------------------------------------
      * STATISTIC COUNT
-     * -------------------------------------------------------
      */
 
     const runCountAnimation = () => {
@@ -85,24 +84,18 @@ export default function ProblemCard({
         ease: "outExpo",
         modifier: (value: number) => Math.round(value),
         onUpdate: () => {
-          if (!statisticElement) return;
-
           statisticElement.textContent = `${statisticPrefix}${Math.round(
             counter.value,
           )}${statisticSuffix}`;
         },
         onComplete: () => {
-          if (!statisticElement) return;
-
           statisticElement.textContent = `${statisticPrefix}${statisticValue}${statisticSuffix}`;
         },
       });
     };
 
     /*
-     * -------------------------------------------------------
      * INTERSECTION OBSERVER
-     * -------------------------------------------------------
      */
 
     const observer = new IntersectionObserver(
@@ -123,30 +116,22 @@ export default function ProblemCard({
     return () => {
       observer.disconnect();
     };
-  }, [
-    statisticPrefix,
-    statisticSuffix,
-    statisticValue,
-  ]);
+  }, [statisticPrefix, statisticSuffix, statisticValue]);
 
   /*
-   * ---------------------------------------------------------
    * 3D TILT
-   * ---------------------------------------------------------
    */
 
-  const handleMouseMove = (
-    event: MouseEvent<HTMLElement>,
-  ) => {
+  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     const card = cardRef.current;
-    const icon = iconRef.current;
+    const iconElement = iconRef.current;
     const scrim = scrimRef.current;
 
     if (!card) return;
 
-    const reduceMotion = typeof window !== "undefined" && window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion) return;
 
@@ -169,8 +154,8 @@ export default function ProblemCard({
       ease: "outQuad",
     });
 
-    if (icon) {
-      animate(icon, {
+    if (iconElement) {
+      animate(iconElement, {
         translateY: -6,
         scale: 1.05,
         duration: 300,
@@ -194,19 +179,17 @@ export default function ProblemCard({
   };
 
   /*
-   * ---------------------------------------------------------
    * RESET CARD
-   * ---------------------------------------------------------
    */
 
   const handleMouseLeave = () => {
     const card = cardRef.current;
-    const icon = iconRef.current;
+    const iconElement = iconRef.current;
     const scrim = scrimRef.current;
 
-    const reduceMotion = typeof window !== "undefined" && window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion) return;
 
@@ -220,8 +203,8 @@ export default function ProblemCard({
       });
     }
 
-    if (icon) {
-      animate(icon, {
+    if (iconElement) {
+      animate(iconElement, {
         translateY: 0,
         scale: 1,
         duration: 450,
@@ -239,20 +222,18 @@ export default function ProblemCard({
   };
 
   /*
-   * ---------------------------------------------------------
    * KEYBOARD FOCUS
-   * ---------------------------------------------------------
    */
 
   const handleFocus = () => {
     const card = cardRef.current;
-    const icon = iconRef.current;
+    const iconElement = iconRef.current;
 
     if (!card) return;
 
-    const reduceMotion = typeof window !== "undefined" && window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion) return;
 
@@ -262,8 +243,8 @@ export default function ProblemCard({
       ease: "outQuad",
     });
 
-    if (icon) {
-      animate(icon, {
+    if (iconElement) {
+      animate(iconElement, {
         translateY: -4,
         duration: 300,
         ease: "outQuad",
@@ -306,26 +287,23 @@ export default function ProblemCard({
       "
       aria-label={`${title}: ${statistic} ${statisticLabel}`}
     >
-      {/* ===================================================
-          IMAGE
-      ==================================================== */}
+      {/* IMAGE */}
 
-       <div className="relative h-[190px] overflow-hidden sm:h-[220px]">
-
-         <img
-           src={image}
-           alt={alt}
-           aria-hidden
-           className="
-             h-full
-             w-full
-             object-cover
-             transition-transform
-             duration-700
-             ease-out
-             group-hover:scale-[1.06]
-           "
-         />
+      <div className="relative h-[190px] overflow-hidden sm:h-[220px]">
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 84vw, (max-width: 1024px) 390px, 33vw"
+          unoptimized
+          className="
+            object-cover
+            transition-transform
+            duration-700
+            ease-out
+            group-hover:scale-[1.06]
+          "
+        />
 
         {/* Image gradient */}
         <div
@@ -402,12 +380,9 @@ export default function ProblemCard({
         </div>
       </div>
 
-      {/* ===================================================
-          CONTENT
-      ==================================================== */}
+      {/* CONTENT */}
 
       <div className="p-5 sm:p-6">
-
         <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
           {title}
         </h3>

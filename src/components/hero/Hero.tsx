@@ -1,7 +1,8 @@
+
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import {
   animate,
   createAnimatable,
@@ -18,14 +19,13 @@ import {
   CalendarDays,
   FilePenLine,
   Heart,
-  Landmark,
   Play,
   ShieldCheck,
   Sprout,
   TrendingUp,
 } from "lucide-react";
 
-const SIGNUP_URL = "/signup";
+const REGISTER_URL = "/register";
 const LOGIN_URL = "/login";
 
 const SAVED_AMOUNT = 62400;
@@ -51,6 +51,7 @@ const clamp = (n: number, min: number, max: number): number =>
 
 /** Seeded pseudo-random for consistent SSR/client values. */
 let seed = 1;
+
 function seededRandom(min: number, max: number): number {
   seed = (seed * 1664525 + 1013904223) >>> 0;
   return min + (seed / 0xffffffff) * (max - min);
@@ -101,9 +102,6 @@ const JOURNEY_STEPS = [
 
 /* =========================================================
    MOTION: ENTRANCE CHOREOGRAPHY
-   Everything that fades/slides/pops in lives here. Every
-   animated node is its own layer so entrance, ambient float
-   and parallax never fight over the same `transform`.
 ========================================================= */
 
 function playEntrance(container: HTMLElement): Cleanup {
@@ -114,7 +112,6 @@ function playEntrance(container: HTMLElement): Cleanup {
     if (targets.length > 0) tl.add(targets, params, at);
   };
 
-  // Background shapes ease in first
   add(
     "[data-hero-decoration]",
     {
@@ -127,7 +124,6 @@ function playEntrance(container: HTMLElement): Cleanup {
     0,
   );
 
-  // Headline: word-by-word mask reveal
   add(
     "[data-hero-word]",
     {
@@ -140,7 +136,6 @@ function playEntrance(container: HTMLElement): Cleanup {
     150,
   );
 
-  // Hero image slides in from the right
   add(
     "[data-hero-image]",
     {
@@ -189,7 +184,6 @@ function playEntrance(container: HTMLElement): Cleanup {
     850,
   );
 
-  // Floating badges / cards: springy pop-in from scale 0.5
   add(
     "[data-hero-pop]",
     {
@@ -220,11 +214,11 @@ function playEntrance(container: HTMLElement): Cleanup {
 
   if (countEl) {
     const target = Number(countEl.dataset.count ?? SAVED_AMOUNT);
-    // Use a fixed format that works both on server and client
     const fmt = (n: number) => n.toLocaleString("en-US");
     const state = { value: 0 };
 
     countEl.textContent = fmt(0);
+
     restoreCount = () => {
       countEl.textContent = fmt(target);
     };
@@ -245,6 +239,7 @@ function playEntrance(container: HTMLElement): Cleanup {
 
   if (barEl) {
     utils.set(barEl, { width: "0%" });
+
     animate(barEl, {
       width: `${GOAL_PERCENT}%`,
       duration: 1800,
@@ -258,13 +253,11 @@ function playEntrance(container: HTMLElement): Cleanup {
 
 /* =========================================================
    MOTION: LAYERED AMBIENT FLOAT
-   Each [data-float] gets two independent loops (vertical and
-   a slower drift + rotation) with randomised timing so the
-   scene never looks synchronised.
 ========================================================= */
 
 function playAmbient(root: HTMLElement): void {
   resetSeed();
+
   qsa(root, "[data-float]").forEach((el, i) => {
     const amp = Number(el.dataset.float ?? 8);
     const dir = i % 2 === 0 ? 1 : -1;
@@ -291,17 +284,15 @@ function playAmbient(root: HTMLElement): void {
 }
 
 /* =========================================================
-   MOTION: CURSOR PARALLAX + 3D TILT (desktop, fine pointer)
-   createAnimatable gives us damped interpolation: every
-   layer chases the cursor with its own duration/ease.
+   MOTION: CURSOR PARALLAX + 3D TILT
 ========================================================= */
 
 function setupParallax(root: HTMLElement): Cleanup {
-  // Guard against SSR
   if (typeof window === "undefined") return noop;
-  
+
   const stage = root.querySelector<HTMLElement>("#hero");
   const tiltEl = root.querySelector<HTMLElement>("[data-tilt]");
+
   if (!stage || !tiltEl) return noop;
 
   const tilt = createAnimatable(tiltEl, {
@@ -312,8 +303,8 @@ function setupParallax(root: HTMLElement): Cleanup {
 
   const layers = qsa(root, "[data-depth]").map((el) => {
     const depth = Number(el.dataset.depth ?? 0);
-    // Closer layers react faster, farther layers lag behind.
     const duration = Math.round(1100 - depth * 300);
+
     return {
       depth,
       a: createAnimatable(el, {
@@ -326,13 +317,14 @@ function setupParallax(root: HTMLElement): Cleanup {
 
   const onMove = (e: PointerEvent): void => {
     if (e.pointerType !== "mouse") return;
+
     const r = stage.getBoundingClientRect();
-    // Guard against zero dimensions during hydration
+
     if (r.width === 0 || r.height === 0) return;
+
     const nx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
     const ny = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
 
-    // Side nearest the cursor tilts toward the viewer.
     tilt.rotateY(-nx * 5);
     tilt.rotateX(ny * 4);
 
@@ -345,6 +337,7 @@ function setupParallax(root: HTMLElement): Cleanup {
   const onLeave = (): void => {
     tilt.rotateY(0, 1400);
     tilt.rotateX(0, 1400);
+
     for (const { a } of layers) {
       a.x(0, 1400);
       a.y(0, 1400);
@@ -375,6 +368,7 @@ function bindCard(card: HTMLElement, reduced: boolean): Cleanup {
       duration: reduced ? 200 : 380,
       ease: "out(3)",
     });
+
     if (icon) {
       animate(icon, {
         ...(reduced ? {} : { scale: 1.18 }),
@@ -392,6 +386,7 @@ function bindCard(card: HTMLElement, reduced: boolean): Cleanup {
       duration: reduced ? 200 : 450,
       ease: "out(3)",
     });
+
     if (icon) {
       animate(icon, {
         scale: 1,
@@ -402,7 +397,6 @@ function bindCard(card: HTMLElement, reduced: boolean): Cleanup {
     }
   };
 
-  // Keyboard focus mirrors hover; mouse clicks don't trigger it.
   const onFocus = (): void => {
     if (card.matches(":focus-visible")) enter();
   };
@@ -426,8 +420,10 @@ function bindCta(cta: HTMLElement): Cleanup {
 
   const enter = (): void => {
     animate(cta, { translateY: -3, duration: 300, ease: "out(3)" });
+
     if (arrow) {
       pulse?.pause();
+
       pulse = animate(arrow, {
         translateX: [0, 5],
         scale: [1, 1.18],
@@ -440,11 +436,23 @@ function bindCta(cta: HTMLElement): Cleanup {
   };
 
   const leave = (): void => {
-    animate(cta, { translateY: 0, scale: 1, duration: 300, ease: "out(3)" });
+    animate(cta, {
+      translateY: 0,
+      scale: 1,
+      duration: 300,
+      ease: "out(3)",
+    });
+
     if (arrow) {
       pulse?.pause();
       pulse = null;
-      animate(arrow, { translateX: 0, scale: 1, duration: 250, ease: "out(3)" });
+
+      animate(arrow, {
+        translateX: 0,
+        scale: 1,
+        duration: 250,
+        ease: "out(3)",
+      });
     }
   };
 
@@ -470,6 +478,7 @@ function bindCta(cta: HTMLElement): Cleanup {
 
   return () => {
     pulse?.pause();
+
     cta.removeEventListener("pointerenter", enter);
     cta.removeEventListener("pointerleave", leave);
     cta.removeEventListener("focus", onFocus);
@@ -487,17 +496,10 @@ function bindCta(cta: HTMLElement): Cleanup {
 export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
-  const [finePointer, setFinePointer] = useState(false);
-
-  useEffect(() => {
-    // Detect fine pointer client-side only
-    if (typeof window !== "undefined") {
-      setFinePointer(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-    }
-  }, []);
 
   useEffect(() => {
     const root = heroRef.current;
+
     if (!root) return;
 
     const scope = createScope({ root });
@@ -515,35 +517,50 @@ export default function HeroSection() {
           el.style.opacity = "1";
         });
 
-        qsa(root, "[data-card]").forEach((card) =>
-          cleanups.push(bindCard(card, true)),
-        );
+        qsa(root, "[data-card]").forEach((card) => {
+          cleanups.push(bindCard(card, true));
+        });
 
         return () => cleanups.forEach((fn) => fn());
       }
 
-      // Entrance runs per hero variant so stagger indexes stay clean.
       const containers = [
         root.querySelector<HTMLElement>("#hero-mobile"),
         root.querySelector<HTMLElement>("[data-hero-desktop]"),
       ].filter((el): el is HTMLElement => el !== null);
 
-      containers.forEach((c) => cleanups.push(playEntrance(c)));
+      containers.forEach((container) => {
+        cleanups.push(playEntrance(container));
+      });
 
       playAmbient(root);
 
-      if (finePointer) cleanups.push(setupParallax(root));
+      /*
+       * Detect pointer capability directly in the browser effect.
+       * This avoids a synchronous state update inside an effect and
+       * keeps parallax disabled on touch/coarse-pointer devices.
+       */
+      const hasFinePointer =
+        typeof window !== "undefined" &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-      qsa(root, "[data-card]").forEach((card) =>
-        cleanups.push(bindCard(card, false)),
-      );
-      qsa(root, "[data-cta]").forEach((cta) => cleanups.push(bindCta(cta)));
+      if (hasFinePointer) {
+        cleanups.push(setupParallax(root));
+      }
+
+      qsa(root, "[data-card]").forEach((card) => {
+        cleanups.push(bindCard(card, false));
+      });
+
+      qsa(root, "[data-cta]").forEach((cta) => {
+        cleanups.push(bindCta(cta));
+      });
 
       return () => cleanups.forEach((fn) => fn());
     });
 
     return () => scope.revert();
-  }, [reduced, finePointer]);
+  }, [reduced]);
 
   return (
     <div ref={heroRef}>
@@ -554,7 +571,7 @@ export default function HeroSection() {
 }
 
 /* =========================================================
-   HEADLINE: masked word reveal
+   HEADLINE: MASKED WORD REVEAL
 ========================================================= */
 
 function SplitWords({ text }: { text: string }) {
@@ -591,8 +608,6 @@ function MobileHero() {
       className="relative overflow-hidden bg-[#FBF8FC] lg:hidden"
     >
       <div className="relative mx-auto max-w-[560px]">
-        {/* ---------- HERO VISUAL STAGE ---------- */}
-
         <div className="relative min-h-[360px] px-5 pt-8 sm:min-h-[430px]">
           {/* Pink leaf */}
           <div
@@ -624,37 +639,37 @@ function MobileHero() {
               data-hero-image
               className="relative h-full w-full opacity-0"
             >
-                <Image
-                  src="/pregnant-woman.png"
-                  alt="Illustration of a confident pregnant woman representing maternal healthcare planning"
-                  fill
-                  sizes="(max-width: 560px) 64vw, 340px"
-                  className="object-contain object-right-bottom"
-                  priority
-                  loading="eager"
-                />
+              <Image
+                src="/pregnant-woman.png"
+                alt="Illustration of a confident pregnant woman representing maternal healthcare planning"
+                fill
+                sizes="(max-width: 560px) 64vw, 340px"
+                className="object-contain object-right-bottom"
+                priority
+                loading="eager"
+              />
             </div>
           </div>
 
-           {/* Text */}
-           <div className="relative z-20">
-             <h2 className="text-[clamp(1.85rem,8.4vw,2.7rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-black">
-               <span className="block">
-                 <SplitWords text="Plan for" />
-               </span>
+          {/* Text */}
+          <div className="relative z-20">
+            <h2 className="text-[clamp(1.85rem,8.4vw,2.7rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-black">
+              <span className="block">
+                <SplitWords text="Plan for" />
+              </span>
 
-               <span className="block">
-                 <SplitWords text="Motherhood" />
-               </span>
+              <span className="block">
+                <SplitWords text="Motherhood" />
+              </span>
 
-               <span className="block text-[#D80A68]">
-                 <SplitWords text="before the" />
-               </span>
+              <span className="block text-[#D80A68]">
+                <SplitWords text="before the" />
+              </span>
 
-               <span className="block text-[#D80A68]">
-                 <SplitWords text="journey begins." />
-               </span>
-             </h2>
+              <span className="block text-[#D80A68]">
+                <SplitWords text="journey begins." />
+              </span>
+            </h2>
 
             <p
               data-hero
@@ -667,8 +682,7 @@ function MobileHero() {
           </div>
         </div>
 
-        {/* ---------- CARDS / TRUST / CTA ---------- */}
-
+        {/* Cards / trust / CTA */}
         <div className="relative z-20 px-5 pb-24 pt-5">
           {/* Journey cards */}
           <ol className="grid grid-cols-3 gap-2.5">
@@ -699,30 +713,11 @@ function MobileHero() {
             )}
           </ol>
 
-          {/* Bank trust card */}
-          <div
-            data-hero
-            data-hero-trust
-            className="mt-4 flex items-center gap-4 rounded-xl bg-[#DDA9E5] px-4 py-4 opacity-0"
-          >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[3px] border-white">
-              <Landmark className="h-5 w-5 text-[#A914C7]" />
-            </span>
-
-            <div>
-              <p className="text-[14px] font-semibold leading-tight text-black">
-                Your money is held by a licensed bank.
-              </p>
-
-              <p className="mt-0.5 text-[12px] text-black/70">
-                Mamasure is not a bank.
-              </p>
-            </div>
-          </div>
+          {/* Bank trust card intentionally omitted on mobile. */}
 
           {/* Primary CTA */}
           <a
-            href={SIGNUP_URL}
+            href={REGISTER_URL}
             data-hero
             data-hero-cta
             data-cta
@@ -778,17 +773,12 @@ function MobileHero() {
 
 /* =========================================================
    DESKTOP HERO
-
-   Layer rules (so transforms never collide):
-     outer  -> position / size + parallax  [data-depth]
-     middle -> ambient float loops         [data-float]
-     inner  -> entrance animation          [data-hero-*]
 ========================================================= */
 
 function DesktopHero() {
   return (
     <div data-hero-desktop className="hidden lg:block">
-      {/* HERO */}
+      {/* Hero */}
       <section
         id="hero"
         className="relative min-h-[calc(100svh-81px)] overflow-hidden bg-[#F3E4F4]"
@@ -814,10 +804,7 @@ function DesktopHero() {
           }}
         />
 
-        {/* =================================================
-            RIGHT VISUAL STAGE (perspective + tilt)
-        ================================================= */}
-
+        {/* Right visual stage */}
         <div
           className="pointer-events-none absolute inset-y-0 right-0 w-[52%]"
           style={{ perspective: "1400px" }}
@@ -883,15 +870,15 @@ function DesktopHero() {
                 data-hero-image
                 className="relative h-full w-full opacity-0"
               >
-                  <Image
-                    src="/pregnant-woman.png"
-                    alt="Illustration of a confident pregnant woman representing maternal healthcare planning"
-                    fill
-                    sizes="52vw"
-                    className="object-contain object-right-bottom drop-shadow-[0_30px_40px_rgba(110,20,130,0.28)]"
-                    priority
-                    loading="eager"
-                  />
+                <Image
+                  src="/pregnant-woman.png"
+                  alt="Illustration of a confident pregnant woman representing maternal healthcare planning"
+                  fill
+                  sizes="52vw"
+                  className="object-contain object-right-bottom drop-shadow-[0_30px_40px_rgba(110,20,130,0.28)]"
+                  priority
+                  loading="eager"
+                />
               </div>
             </div>
 
@@ -985,10 +972,7 @@ function DesktopHero() {
           </div>
         </div>
 
-        {/* =================================================
-            LEFT CONTENT
-        ================================================= */}
-
+        {/* Left content */}
         <div className="relative z-30 mx-auto flex min-h-[calc(100svh-81px)] max-w-[1440px] flex-col justify-center px-12">
           <div className="w-[56%] py-14">
             {/* Main headline */}
@@ -1023,9 +1007,8 @@ function DesktopHero() {
 
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              {/* Primary CTA */}
               <a
-                href={SIGNUP_URL}
+                href={REGISTER_URL}
                 data-hero
                 data-hero-cta
                 data-cta
@@ -1040,7 +1023,6 @@ function DesktopHero() {
                 </span>
               </a>
 
-              {/* Secondary CTA */}
               <a
                 href="#how-it-works"
                 data-hero
@@ -1106,10 +1088,7 @@ function DesktopHero() {
         </div>
       </section>
 
-      {/* =================================================
-          TRUST BAR
-      ================================================= */}
-
+      {/* Trust bar */}
       <section className="relative z-40 bg-white px-6 pb-8">
         <div
           data-hero
