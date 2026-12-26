@@ -549,16 +549,25 @@ export default async function SinglePostPage({ params }: Props) {
   )
 
   const makeHeading =
-    (Tag: 'h2' | 'h3', className: string) =>
-      ({ children, value }: { children?: React.ReactNode; value?: { _key?: string } }) => {
+    (Tag: 'h2' | 'h3', className: string) => {
+      function PortableTextHeading({
+        children,
+        value,
+      }: {
+        children?: React.ReactNode
+        value?: { _key?: string }
+      }) {
         const id =
           (value?._key && idByKey[value._key]) || slugify(getText(children)) || undefined
+
         return (
           <Tag id={id} className={className}>
             {children}
           </Tag>
         )
       }
+      return PortableTextHeading
+    }
 
   const portableTextComponents = {
     block: {

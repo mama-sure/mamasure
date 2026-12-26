@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- Brand colours (§5.1) --- */
+  --color-ms-primary: #7B19E6;
+  --color-ms-accent: #E92B86;
+  --color-ms-accent-ink: #B21266;
+  --color-ms-navy: #101B4D;
+  --color-ms-lavender: #F6EEFF;
+  --color-ms-blush: #FFF0F7;
+  --color-ms-mint: #C7EFE0;
+  --color-ms-mint-ink: #0B3B2B;
+  --color-ms-ok: #16A36A;
+  --color-ms-text: #334155;
+  --color-ms-muted: #64748B;
+  --color-ms-border: #E5E7EB;
+  --color-ms-error: #BA1A1A;
+
+  /* --- Surface pillars --- */
+  --color-ms-surface-plan: #EFDDFB;
+  --color-ms-surface-prepare: #FFC2DC;
+  --color-ms-surface-protect: #FFA6CB;
+
+  /* --- Gradients --- */
+  --gradient-brand: linear-gradient(135deg, #7B19E6, #E92B86);
+  --gradient-fab: linear-gradient(135deg, #7B19E6, #A23BE8);
+
+  /* --- Shadows --- */
+  --shadow-cta: 0 10px 24px -10px rgba(123, 25, 230, 0.8);
+  --shadow-toast: 0 14px 40px -10px rgba(27, 18, 51, 0.4);
+  --shadow-fab: 0 10px 24px -6px rgba(123, 25, 230, 0.8);
+
+  /* --- Radii --- */
+  --radius-card: 18px;
+  --radius-field: 14px;
+  --radius-cta: 26px;
+  --radius-chip: 18px;
+  --radius-sheet: 32px;
+  --radius-icon: 14px;
+  --radius-otp: 14px;
+
+  /* --- Font --- */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* --- Dark mode token set (light default; dark behind NEXT_PUBLIC_DARK_MODE) --- */
+[data-theme="dark"] {
+  --color-ms-primary: #9A5BFF;
+  --color-ms-accent: #D94680;
+  --color-ms-accent-ink: #E879F2;
+  --color-ms-navy: #F3F4F6;
+  --color-ms-lavender: #1E1B4B;
+  --color-ms-blush: #3A152B;
+  --color-ms-mint: #1B4332;
+  --color-ms-mint-ink: #BBF7D0;
+  --color-ms-ok: #4ADE80;
+  --color-ms-text: #E5E7EB;
+  --color-ms-muted: #9CA3AF;
+  --color-ms-border: #374151;
+  --color-ms-error: #F87171;
+
+  --color-ms-surface-plan: #2E1A4E;
+  --color-ms-surface-prepare: #4A1A35;
+  --color-ms-surface-protect: #4A1A35;
+
+  --gradient-brand: linear-gradient(135deg, #9A5BFF, #D94680);
+  --gradient-fab: linear-gradient(135deg, #9A5BFF, #B266FF);
+
+  --shadow-cta: 0 10px 24px -10px rgba(154, 91, 255, 0.5);
+  --shadow-toast: 0 14px 40px -10px rgba(0, 0, 0, 0.5);
+  --shadow-fab: 0 10px 24px -6px rgba(154, 91, 255, 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white text-ms-text antialiased;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.45;
+    color-scheme: light;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .mask-phone {
+    /* applied via inline styles where needed */
+  }
+}

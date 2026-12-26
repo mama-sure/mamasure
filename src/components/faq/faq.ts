@@ -1,15 +1,10 @@
+
 import {
   Building2,
   CalendarDays,
   ClipboardList,
   Headphones,
-  Landmark,
-  PiggyBank,
-  RefreshCw,
-  ShieldCheck,
   Smartphone,
-  TrendingUp,
-  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -24,8 +19,8 @@ export interface FAQ {
   color: "purple" | "pink";
   /**
    * "answered": confirmed copy.
-   * "pending":  placeholder until Mama Sure confirms the business model.
-   *             Shown with an "Answer coming soon" tag.
+   * "pending": placeholder until Mama Sure confirms the business model.
+   *            Shown with an "Answer coming soon" tag.
    */
   status: "answered" | "pending";
 }
@@ -35,8 +30,10 @@ export const FAQ_GROUPS: {
   title: string;
   note?: string;
 }[] = [
-  { id: "basics", title: "Getting started" },
- 
+  {
+    id: "basics",
+    title: "Getting started",
+  },
 ];
 
 /**

@@ -1,7 +1,7 @@
 import "../globals.css";
 
 export const metadata = {
-  title: "MamaSure",
+  title: "Mama sure",
   description: "Plan for motherhood before pregnancy begins.",
 };
 

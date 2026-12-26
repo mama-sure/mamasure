@@ -45,3 +45,7 @@ next-env.d.ts
 .open-next/
 .wrangler/
 .dev.vars
+
+# Local project backups
+/mamasure-frontend.zip
+/temporary-route-backup/
